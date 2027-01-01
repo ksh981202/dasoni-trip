@@ -17,15 +17,17 @@ export async function onRequestGet(context) {
     });
   }
 
-  // 페이지 제목 및 설명 추출
+  // 1. 페이지 제목 및 메타 디스크립션 추출
   let titleMatch = rawData.match(/<title>([\s\S]*?)<\/title>/i);
   let pageTitle = titleMatch ? titleMatch[1].replace(" — 다소니트립", "").trim() : "다소니트립 여행 가이드";
 
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 본문 정제: 헤더, 푸터, 사이드바 등 껍데기 제거
+  // 2. 글 제목과 본문 시작점 정확히 잡기 (제목/요약박스 절삭 방지)
   let cleanBody = rawData;
+
+  // 외곽 프레임(헤더, 사이드바, 푸터, HTML 껍데기)만 도려내기
   cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
   cleanBody = cleanBody.replace(/<header[\s\S]*?<\/header>/gi, "");
   cleanBody = cleanBody.replace(/<aside[\s\S]*?<\/aside>/gi, "");
@@ -34,11 +36,15 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<div class="footer[\s\S]*?<\/div>/gi, "");
   cleanBody = cleanBody.replace(/DASONI\s*—\s*Editorial DataLab[\s\S]*?rights reserved\./gi, "");
 
-  // [핵심] 피클이 박아놓은 800px 가로폭 제한을 강제로 풀어 8열(w-full)을 꽉 채우도록 수정
+  // 본문 외곽을 감싸고 있던 옛날 껍데기 태그만 정확히 제거 (내용물은 100% 보존)
+  cleanBody = cleanBody.replace(/<main[^>]*>/gi, "");
+  cleanBody = cleanBody.replace(/<\/main>/gi, "");
+  cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
+  cleanBody = cleanBody.replace(/<article class="lg:col-span-8[^>]*>/gi, "");
+  cleanBody = cleanBody.replace(/<\/article>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
-  cleanBody = cleanBody.replace(/max-w-2xl|max-w-3xl|max-w-4xl|max-w-5xl/gi, "w-full");
 
-  // 메인 홈(index.html)과 100% 동일한 컨테이너(1240px) 및 8:4 칼수평 레이아웃 조립
+  // 3. 메인과 100% 동일한 12그리드 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -99,7 +105,7 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 메인과 100% 동일한 헤더 ================= -->
+  <!-- 메인과 동일한 공식 헤더 -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
       <a href="/" class="flex items-center flex-shrink-0 group">
@@ -124,11 +130,11 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <!-- ================= 02. 메인과 100% 동일한 12그리드 (좌 8열 꽉 참 / 우 4열 사이드바) ================= -->
+  <!-- 메인 본문 12그리드 레이아웃 (좌 8열 본문 / 우 4열 사이드바) -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 메인 홈처럼 8열 너비를 100% 꽉 채우는 본문 카드 -->
+      <!-- [좌측 8열]: 제목부터 본문 끝까지 단일 카드로 온전하게 노출 -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed post-content w-full">
         ${cleanBody}
       </article>
@@ -200,7 +206,7 @@ export async function onRequestGet(context) {
     </div>
   </main>
 
-  <!-- ================= 03. 메인과 100% 동일한 푸터 ================= -->
+  <!-- 공식 글로벌 푸터 -->
   <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 px-4 sm:px-6 mt-16 w-full">
     <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       <div>

@@ -182,7 +182,7 @@
       </div>
     </div>
 
-    <!-- 2단 본문 그리드 (items-start로 변경하여 우측 배너 늘어짐 완벽 차단) -->
+    <!-- 2단 본문 그리드: items-start로 배너 늘어짐 원천 차단 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
       <!-- [좌측 8열]: 피드 영역 -->
@@ -238,7 +238,7 @@
         </div>
       </section>
 
-      <!-- [우측 4열]: 실시간 인기 가이드 + 제휴마케팅 배너 (늘어짐 방지 및 sticky 고정) -->
+      <!-- [우측 4열]: 실시간 인기 가이드 + 제휴마케팅 배너 (늘어짐 원천 차단 및 sticky 고정) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
         
         <!-- 실시간 인기 가이드 -->
@@ -265,7 +265,7 @@
           </div>
         </div>
 
-        <!-- 제휴마케팅 배너 (flex-1 제거 및 독립 카드 비율로 완벽 고정) -->
+        <!-- 제휴마케팅 배너 (늘어짐 유발 클래스 flex-1 / justify-between 영구 제거) -->
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -335,7 +335,7 @@
       const articles = document.querySelectorAll('.article-card');
       let visibleCount = 0;
 
-      label.innerText = (category === '전체') ? '오늘의 여행 가이드 & 팁' : `${category} 추천 가이드`;
+      label.innerText = (category === '전체') ? '실시간 최신 여행 가이드' : `${category} 추천 가이드`;
 
       articles.forEach(card => {
         const itemCategory = card.getAttribute('data-category');

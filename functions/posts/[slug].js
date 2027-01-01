@@ -24,10 +24,9 @@ export async function onRequestGet(context) {
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 3. 본문 정제: 본문을 중간에 잘라먹는 위험한 indexOf('<aside') 완전 삭제!
+  // 3. 본문 정제
   let cleanBody = rawData;
 
-  // 제목/발행일 이전의 쓰레기 태그만 안전하게 시작점 맞추기
   const startIdx = cleanBody.indexOf('<div class="pb-6 mb-8 border-b');
   if (startIdx !== -1) {
     cleanBody = cleanBody.substring(startIdx);
@@ -105,35 +104,36 @@ export async function onRequestGet(context) {
       word-break: keep-all;
     }
 
-    /* [핵심 해결] 모바일에서 표 글자가 세로로 찌그러지는 현상 완벽 방지 */
+    /* 모바일 표 글자 깨짐 및 찌그러짐 방지 */
     .article-wrap table {
       width: 100% !important;
-      min-width: 580px !important; /* 모바일에서도 표가 최소 580px을 유지하여 글자가 절대 안 찌그러짐 */
+      min-width: 580px !important;
       border-collapse: collapse !important;
     }
     .article-wrap th, .article-wrap td {
       white-space: normal !important;
-      word-break: keep-all !important; /* 단어가 중간에 끊기지 않고 정상적으로 줄바꿈 */
+      word-break: keep-all !important;
       padding: 10px 14px !important;
       vertical-align: middle !important;
     }
     .article-wrap .overflow-x-auto {
       overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important; /* 모바일에서 부드러운 가로 스와이프 터치 지원 */
+      -webkit-overflow-scrolling: touch !important;
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 메인과 동일한 공식 글로벌 헤더 ================= -->
+  <!-- ================= 01. 모바일 최적화 공식 글로벌 헤더 ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center flex-shrink-0 group">
         <span class="text-2xl sm:text-[1.75rem] font-black tracking-tighter text-slate-900 group-hover:text-brand-600 transition-colors">
           DASONI
         </span>
       </a>
 
+      <!-- PC 데스크톱 메뉴 -->
       <nav class="hidden lg:flex items-center gap-1 text-sm font-extrabold text-slate-700">
         <a href="/" class="nav-item">전체</a>
         <a href="/" class="nav-item">여행지</a>
@@ -142,20 +142,57 @@ export async function onRequestGet(context) {
         <a href="/" class="nav-item">여행 가이드</a>
       </nav>
 
-      <div>
+      <!-- PC용 메인 홈 바로가기 버튼 -->
+      <div class="hidden sm:block">
         <a href="/" class="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200 transition-colors">
           ← 메인 홈으로 가기
         </a>
       </div>
+
+      <!-- 모바일 전용: 시원한 삼선(햄버거) 버튼 -->
+      <div class="flex sm:hidden items-center">
+        <button type="button" onclick="openDetailDrawer()" class="p-2 -mr-1 rounded-xl text-slate-700 hover:text-emerald-600 hover:bg-slate-100 transition-colors focus:outline-none" aria-label="메뉴 열기">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- ================= 모바일 슬라이드 드로어 메뉴 ================= -->
+  <div id="detail-drawer-backdrop" onclick="closeDetailDrawer()" class="fixed inset-0 bg-slate-900/50 z-50 hidden transition-opacity duration-300 opacity-0"></div>
+  <div id="detail-drawer-menu" class="fixed top-0 right-0 bottom-0 w-[280px] bg-white z-50 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out p-6">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+        <span class="text-xl font-black text-slate-900 tracking-tighter">DASONI</span>
+        <button type="button" onclick="closeDetailDrawer()" class="p-2 -mr-2 text-slate-400 hover:text-slate-700 focus:outline-none" aria-label="메뉴 닫기">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-2 mt-6">
+        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">전체 가이드</a>
+        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행지</a>
+        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행코스</a>
+        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행의 발견</a>
+        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행 가이드</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-slate-100">
+      <a href="/" class="w-full block py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-center rounded-xl font-bold text-sm shadow-sm transition-colors">
+        메인 홈으로 이동
+      </a>
+    </div>
+  </div>
+
   <!-- ================= 02. 메인과 100% 동일한 단일 12그리드 ================= -->
-  <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
+  <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
       <!-- [좌측 8열]: 잘림 없는 온전한 본문 카드 -->
-      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
+      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
         ${cleanBody}
       </article>
 
@@ -247,6 +284,32 @@ export async function onRequestGet(context) {
       <p>© 2027 DASONI TRIP. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- 모바일 드로어 제어 스크립트 -->
+  <script>
+    function openDetailDrawer() {
+      const backdrop = document.getElementById('detail-drawer-backdrop');
+      const drawer = document.getElementById('detail-drawer-menu');
+      if (backdrop && drawer) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      }
+    }
+    function closeDetailDrawer() {
+      const backdrop = document.getElementById('detail-drawer-backdrop');
+      const drawer = document.getElementById('detail-drawer-menu');
+      if (backdrop && drawer) {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 300);
+      }
+    }
+  </script>
 
 </body>
 </html>`;

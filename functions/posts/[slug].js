@@ -50,7 +50,7 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
-  // 4. 메인(3번 화면)과 100% 동일한 헤더와 12그리드 단일 조립
+  // 4. 공식 로고 이미지가 반영된 단일 12그리드 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -115,18 +115,16 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 메인 3번 화면과 100% 일치시킨 공식 글로벌 헤더 ================= -->
+  <!-- ================= 01. 공식 글로벌 헤더 (정식 나침반 로고 탑재) ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       
-      <!-- 로고 -->
+      <!-- 로고 (정식 나침반 이미지 적용) -->
       <a href="/" class="flex items-center flex-shrink-0 group">
-        <span class="text-2xl sm:text-[1.75rem] font-black tracking-tighter text-slate-900 group-hover:text-brand-600 transition-colors">
-          DASONI
-        </span>
+        <img src="/logo.png" alt="DASONI TRIP" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
-      <!-- 중앙 검색창 (메인 화면 검색창과 100% 동일) -->
+      <!-- 중앙 검색창 -->
       <div class="hidden md:flex flex-1 max-w-md mx-4">
         <form action="/" method="GET" class="relative w-full">
           <input 
@@ -141,7 +139,7 @@ export async function onRequestGet(context) {
         </form>
       </div>
 
-      <!-- 우측 카테고리 알약 탭 (메인 3번 화면과 100% 동일 디자인) -->
+      <!-- 우측 카테고리 알약 탭 -->
       <nav class="hidden lg:flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
         <a href="/" class="px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 transition-colors">전체</a>
         <a href="/#category=여행지" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행지</a>
@@ -167,7 +165,7 @@ export async function onRequestGet(context) {
   <div id="detail-drawer-menu" class="fixed top-0 right-0 bottom-0 w-[280px] bg-white z-50 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out p-6">
     <div>
       <div class="flex items-center justify-between pb-5 border-b border-slate-100">
-        <span class="text-xl font-black text-slate-900 tracking-tighter">DASONI</span>
+        <img src="/logo.png" alt="DASONI TRIP" class="h-7 w-auto object-contain" />
         <button type="button" onclick="closeDetailDrawer()" class="p-2 -mr-2 text-slate-400 hover:text-slate-700 focus:outline-none" aria-label="메뉴 닫기">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -193,15 +191,15 @@ export async function onRequestGet(context) {
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 잘림 없는 온전한 본문 카드 -->
+      <!-- [좌측 8열]: 본문 카드 -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
         ${cleanBody}
       </article>
 
-      <!-- [우측 4열]: 본문 바로 옆에 붙는 사이드바 (추천 여행 + 제휴 배너) -->
+      <!-- [우측 4열]: 사이드바 (추천 여행 + 제휴 배너) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
-        <!-- 지금 떠나기 좋은 추천 여행 (모바일 가독성 대폭 향상 적용) -->
+        <!-- 지금 떠나기 좋은 추천 여행 -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
             <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">

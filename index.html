@@ -77,11 +77,9 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
       
-      <!-- 좌측 로고 -->
+      <!-- 좌측 로고 (정식 나침반 이미지 적용) -->
       <a href="/" onclick="filterCategory('전체', document.getElementById('nav-btn-all')); return false;" class="flex items-center flex-shrink-0 group">
-        <span class="text-2xl sm:text-[1.75rem] font-black tracking-tighter text-slate-900 group-hover:text-brand-600 transition-colors">
-          DASONI
-        </span>
+        <img src="/logo.png" alt="DASONI TRIP" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
       <!-- 중앙 검색창 -->
@@ -137,7 +135,7 @@
   <aside id="drawer-menu" class="fixed top-0 right-0 z-50 w-[280px] h-full bg-white shadow-2xl drawer-transition translate-x-full flex flex-col justify-between p-6">
     <div>
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <span class="text-xl font-black text-slate-900">DASONI</span>
+        <img src="/logo.png" alt="DASONI TRIP" class="h-7 w-auto object-contain" />
         <button onclick="closeDrawer()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -160,7 +158,7 @@
   <!-- ================= 02. 메인 콘텐츠 ================= -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     
-    <!-- 배너 (원본 100% 동일) -->
+    <!-- 배너 -->
     <div class="relative w-full h-[200px] sm:h-[240px] rounded-3xl overflow-hidden mb-12 shadow-md border border-slate-200/80 bg-slate-900 group">
       <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" 
            alt="다소니트립 여행 매거진" 
@@ -182,7 +180,7 @@
       </div>
     </div>
 
-    <!-- 2단 본문 그리드: items-start로 배너 늘어짐 원천 차단 -->
+    <!-- 2단 본문 그리드 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
       <!-- [좌측 8열]: 피드 영역 -->
@@ -197,11 +195,9 @@
           </div>
 
           <!-- 아티클 리스트 컨테이너 -->
-          <div id="articles-container" class="space-y-5">
-            <!-- 실시간 기사 카드가 동적으로 렌더링됩니다 -->
-          </div>
+          <div id="articles-container" class="space-y-5"></div>
 
-          <!-- [추가] 하단 페이지네이션 번호 영역 -->
+          <!-- 하단 페이지네이션 번호 영역 -->
           <div id="pagination-container" class="flex items-center justify-center gap-2 mt-10 pt-6 border-t border-slate-200/80"></div>
 
           <!-- 빈 카테고리 선택 시 안내 박스 -->
@@ -235,7 +231,7 @@
           </div>
         </div>
 
-        <!-- 제휴마케팅 배너 (늘어짐 완벽 차단 독립 카드) -->
+        <!-- 제휴마케팅 배너 -->
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -290,16 +286,15 @@
     </div>
   </footer>
 
-  <!-- ================= 자바스크립트: 6개 페이지네이션 + 피클 줄바꿈 적용 ================= -->
+  <!-- ================= 자바스크립트 ================= -->
   <script>
     let rawArticles = [];
     let rollingPool = [];
     let currentFilteredArticles = [];
     let currentSelectedCategory = '전체';
     let currentPage = 1;
-    const PAGE_SIZE = 6; // 한 페이지에 노출할 글 수량
+    const PAGE_SIZE = 6;
 
-    // 페이지네이션 포함 카드 렌더링 함수
     function renderPagedArticles() {
       const container = document.getElementById('articles-container');
       const emptyBox = document.getElementById('empty-state');
@@ -315,15 +310,12 @@
 
       if (emptyBox) emptyBox.classList.add('hidden');
 
-      // 총 페이지 수 계산
       const totalPages = Math.ceil(currentFilteredArticles.length / PAGE_SIZE);
       if (currentPage > totalPages) currentPage = 1;
 
-      // 현재 페이지 6개만 슬라이스
       const startIdx = (currentPage - 1) * PAGE_SIZE;
       const pagedItems = currentFilteredArticles.slice(startIdx, startIdx + PAGE_SIZE);
 
-      // 카드 리스트 출력 (피클 요청: whitespace-pre-line 적용)
       container.innerHTML = pagedItems.map(item => {
         const targetUrl = isLocal && !item.url.startsWith('http') ? `https://dasonitrip.com${item.url}` : item.url;
         return `
@@ -354,7 +346,6 @@
         `;
       }).join('');
 
-      // 하단 페이지네이션 번호 렌더링
       if (paginationBox) {
         if (totalPages <= 1) {
           paginationBox.innerHTML = '';
@@ -362,8 +353,6 @@
         }
 
         let pageHtml = '';
-        
-        // 이전 버튼 (<)
         if (currentPage > 1) {
           pageHtml += `
             <button onclick="goToPage(${currentPage - 1})" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors">
@@ -372,7 +361,6 @@
           `;
         }
 
-        // 페이지 번호 (1, 2, 3...)
         for (let i = 1; i <= totalPages; i++) {
           if (i === currentPage) {
             pageHtml += `
@@ -389,7 +377,6 @@
           }
         }
 
-        // 다음 버튼 (>)
         if (currentPage < totalPages) {
           pageHtml += `
             <button onclick="goToPage(${currentPage + 1})" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors">
@@ -402,7 +389,6 @@
       }
     }
 
-    // 페이지 이동 함수
     function goToPage(page) {
       currentPage = page;
       renderPagedArticles();
@@ -412,10 +398,9 @@
       }
     }
 
-    // 카테고리 필터링 함수
     function filterCategory(category, btnElement) {
       currentSelectedCategory = category;
-      currentPage = 1; // 카테고리 변경 시 항상 1페이지로 리셋
+      currentPage = 1;
 
       if (btnElement) {
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active', 'text-emerald-600'));
@@ -446,7 +431,6 @@
       renderPagedArticles();
     }
 
-    // 검색 필터링
     function searchFilter(keyword) {
       currentPage = 1;
       const emptyBox = document.getElementById('empty-state');
@@ -490,10 +474,8 @@
       searchBar.classList.toggle('hidden');
     }
 
-    // 피클 발행 글 데이터 수신 및 초기화
     async function syncArticlesFromKV() {
       try {
-        // 1. Cloudflare Functions API 시도
         try {
           const res = await fetch('/api/articles');
           if (res.ok) {
@@ -501,7 +483,6 @@
           }
         } catch(e) {}
 
-        // 2. 로컬 환경이거나 API 실패 시 실물 articles.json 확인
         if (!Array.isArray(rawArticles) || rawArticles.length === 0) {
           try {
             const localRes = await fetch('./articles.json');
@@ -527,7 +508,6 @@
         if (emptyBox) emptyBox.classList.add('hidden');
         countLabel.innerText = `최신 업데이트 ${rawArticles.length}편`;
 
-        // 전체 카테고리 기본 필터 적용 및 렌더링
         currentFilteredArticles = [...rawArticles];
         renderPagedArticles();
 
@@ -538,7 +518,6 @@
       }
     }
 
-    // 1시간 주기 고정 추천 엔진
     function initRecommendRolling(articles, isLocal) {
       if (!articles || articles.length === 0) return;
 
@@ -575,7 +554,6 @@
       renderRecommendList(isLocal);
     }
 
-    // 추천 여행 5편 리스트 렌더링
     function renderRecommendList(isLocal) {
       const container = document.getElementById('recommend-container');
       if (!container || rollingPool.length === 0) return;
@@ -598,7 +576,6 @@
       }).join('');
     }
 
-    // 1시간 주기 자동 갱신
     setInterval(() => {
       if (rawArticles.length > 0) {
         const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
@@ -606,7 +583,6 @@
       }
     }, 3600000);
 
-    // 최초 진입 시 실행
     window.addEventListener('DOMContentLoaded', syncArticlesFromKV);
   </script>
 

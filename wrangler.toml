@@ -1,3 +1,7 @@
-name = "dasoni-trip"
+name = "dasonitrip"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "DASONI_KV"
+id = "5ab122e48c944967a8fab0915c951636"

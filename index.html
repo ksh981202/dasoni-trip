@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>다소니트립 (DASONI) — 데이터 기반 여행 미디어</title>
-  <meta name="description" content="신뢰할 수 있는 공식 데이터와 현지 실측 경로 기반의 팩트 여행 가이드, 숙소 비교 분석 및 최저가 혜택" />
+  <meta name="description" content="신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드, 숙소 비교 분석 및 최저가 혜택" />
   <link rel="canonical" href="https://dasonitrip.com/" />
 
-  <!-- Tailwind CSS & SUIT 폰트 -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SUIT 웹폰트 공식 CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/suit@2.2.0/fonts/web/suit.css" />
 
   <script>
@@ -24,16 +26,46 @@
               700: '#047857',
               900: '#064e3b'
             }
-          },
-          fontFamily: {
-            sans: ['SUIT', 'sans-serif']
           }
         }
       }
     }
   </script>
+
+  <!-- SUIT 폰트 전역 강제 적용 및 상단 메뉴 인터랙티브 CSS -->
   <style>
-    body { font-family: 'SUIT', sans-serif; letter-spacing: -0.025em; }
+    * {
+      font-family: 'SUIT', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif !important;
+      letter-spacing: -0.03em;
+    }
+    
+    /* 상단 메뉴 호버 언더라인 애니메이션 */
+    .nav-item {
+      position: relative;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      background-color: #f1f5f9;
+      color: #059669 !important;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 60%;
+      height: 2.5px;
+      background-color: #10b981;
+      border-radius: 2px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-item:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drawer-transition { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -41,57 +73,59 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 글로벌 헤더 (뱃지 삭제, 로고 단독 클린 배치) ================= -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+  <!-- ================= 01. 글로벌 헤더 ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
       
-      <!-- 좌측 로고 (Editorial DataLab 뱃지 영구 삭제) -->
-      <a href="/" class="flex items-center flex-shrink-0">
-        <span class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">DASONI</span>
+      <!-- 좌측 로고 -->
+      <a href="/" class="flex items-center flex-shrink-0 group">
+        <span class="text-2xl sm:text-[1.75rem] font-black tracking-tighter text-slate-900 group-hover:text-brand-600 transition-colors">
+          DASONI
+        </span>
       </a>
 
-      <!-- 중앙 검색창 (PC 전용) -->
-      <div class="hidden md:flex flex-1 max-w-md mx-4">
+      <!-- 중앙 검색창 -->
+      <div class="hidden md:flex flex-1 max-w-md mx-2">
         <div class="relative w-full">
           <input type="text" id="pc-search-input" placeholder="어디로 떠나세요? (예: 다낭, 오사카)" 
-                 class="w-full bg-slate-100/90 text-sm text-slate-800 pl-10 pr-4 py-2.5 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all" />
+                 class="w-full bg-slate-100/90 text-sm text-slate-800 pl-10 pr-4 py-2.5 rounded-full border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white focus:border-transparent transition-all placeholder:text-slate-400 placeholder:text-xs sm:placeholder:text-sm font-medium" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </div>
       </div>
 
-      <!-- 우측 4대 네비게이션 메뉴 (PC 전용) -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
-        <a href="#destinations" class="hover:text-brand-600 transition-colors">여행지</a>
-        <a href="#itinerary" class="hover:text-brand-600 transition-colors">여행코스</a>
-        <a href="#discovery" class="hover:text-brand-600 transition-colors">여행의 발견</a>
-        <a href="#guides" class="hover:text-brand-600 transition-colors">여행 가이드</a>
+      <!-- 우측 4대 네비게이션 메뉴 -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-sm font-extrabold text-slate-700">
+        <a href="#destinations" class="nav-item">여행지</a>
+        <a href="#itinerary" class="nav-item">여행코스</a>
+        <a href="#discovery" class="nav-item">여행의 발견</a>
+        <a href="#guides" class="nav-item">여행 가이드</a>
       </nav>
 
-      <!-- 모바일 전용 액션 버튼 (검색 아이콘 + 삼선 햄버거 메뉴) -->
-      <div class="flex lg:hidden items-center gap-2">
-        <button onclick="toggleMobileSearch()" class="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100" aria-label="검색창 열기">
+      <!-- 모바일 전용 액션 버튼 -->
+      <div class="flex lg:hidden items-center gap-1.5">
+        <button onclick="toggleMobileSearch()" class="p-2.5 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors" aria-label="검색창 열기">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </button>
-        <button onclick="openDrawer()" class="p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100" aria-label="메뉴 열기">
+        <button onclick="openDrawer()" class="p-2.5 text-slate-800 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors" aria-label="메뉴 열기">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
       </div>
 
     </div>
 
-    <!-- 모바일 드롭다운 검색바 (토글) -->
-    <div id="mobile-search-bar" class="hidden lg:hidden px-4 pb-3 pt-1 border-t border-slate-100 bg-white">
+    <!-- 모바일 드롭다운 검색바 -->
+    <div id="mobile-search-bar" class="hidden lg:hidden px-4 pb-3.5 pt-1 border-t border-slate-100 bg-white">
       <div class="relative w-full">
-        <input type="text" placeholder="여행지, 코스, 맛집 검색..." 
-               class="w-full bg-slate-100 text-sm text-slate-800 pl-10 pr-4 py-2.5 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <input type="text" placeholder="여행지, 코스, 숙소 검색..." 
+               class="w-full bg-slate-100 text-sm text-slate-800 pl-10 pr-4 py-2.5 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium" />
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
         </svg>
       </div>
     </div>
@@ -109,11 +143,11 @@
           </svg>
         </button>
       </div>
-      <nav class="mt-6 flex flex-col gap-4 text-base font-bold text-slate-800">
-        <a href="#destinations" onclick="closeDrawer()" class="hover:text-brand-600 py-1 transition-colors">여행지</a>
-        <a href="#itinerary" onclick="closeDrawer()" class="hover:text-brand-600 py-1 transition-colors">여행코스</a>
-        <a href="#discovery" onclick="closeDrawer()" class="hover:text-brand-600 py-1 transition-colors">여행의 발견</a>
-        <a href="#guides" onclick="closeDrawer()" class="hover:text-brand-600 py-1 transition-colors">여행 가이드</a>
+      <nav class="mt-6 flex flex-col gap-2 font-bold text-slate-800">
+        <a href="#destinations" onclick="closeDrawer()" class="p-3 rounded-xl hover:bg-slate-50 hover:text-brand-600 transition-colors">여행지</a>
+        <a href="#itinerary" onclick="closeDrawer()" class="p-3 rounded-xl hover:bg-slate-50 hover:text-brand-600 transition-colors">여행코스</a>
+        <a href="#discovery" onclick="closeDrawer()" class="p-3 rounded-xl hover:bg-slate-50 hover:text-brand-600 transition-colors">여행의 발견</a>
+        <a href="#guides" onclick="closeDrawer()" class="p-3 rounded-xl hover:bg-slate-50 hover:text-brand-600 transition-colors">여행 가이드</a>
       </nav>
     </div>
     <div class="pt-6 border-t border-slate-100 text-xs text-slate-400">
@@ -121,38 +155,53 @@
     </div>
   </aside>
 
-  <!-- ================= 02. 메인 콘텐츠 컨테이너 ================= -->
+  <!-- ================= 02. 메인 콘텐츠 ================= -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     
-    <!-- 히어로 배너 -->
-    <div class="relative w-full h-[180px] sm:h-[220px] rounded-3xl overflow-hidden mb-10 shadow-sm border border-slate-200/60">
-      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" 
-           alt="다소니트립 글로벌 여행" class="w-full h-full object-cover brightness-[0.72]" />
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col items-center justify-center text-center p-4">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/90 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 shadow-sm">
-          VERIFIED TRAVEL DATA
-        </span>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight drop-shadow-sm">
-          전 세계 어디로든, 다소니와 함께
+    <!-- ================= 사용자가 지정한 배너 유지 ================= -->
+    <div class="relative w-full h-[220px] sm:h-[260px] rounded-3xl overflow-hidden mb-12 shadow-md border border-slate-200/80 bg-slate-900 group">
+      <!-- 배경 사진 -->
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" 
+           alt="다소니트립 여행 매거진" 
+           class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
+      
+      <!-- 오버레이 -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/60 to-transparent flex flex-col justify-center px-6 sm:px-12 md:px-16 text-left">
+        
+        <!-- 라벨 -->
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="text-[11px] sm:text-xs font-black tracking-widest text-emerald-300 uppercase">
+            DASONI TRAVEL MAGAZINE
+          </span>
+        </div>
+        
+        <!-- 타이틀 -->
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight drop-shadow-sm leading-tight">
+          어디로 떠나볼까요?<br class="hidden sm:inline" />
+          실패 없는 여행의 시작
         </h1>
-        <p class="text-xs sm:text-sm text-slate-200 mt-2 font-medium">
-          검증된 여행 코스 & 가성비 숙소 데이터 가이드
+        
+        <!-- 서브 카피 -->
+        <p class="text-xs sm:text-sm text-slate-200 mt-3 font-medium max-w-md leading-relaxed drop-shadow">
+          후회 없는 최적의 동선과 가성비 숙소 추천을 한눈에 확인해 보세요.
         </p>
+
       </div>
     </div>
 
-    <!-- 2단 본문 그리드 (좌 8열 피드 / 우 4열 랭킹 + 제휴 배너) -->
+    <!-- 2단 본문 그리드 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       
       <!-- [좌측 8열]: 오늘의 여행 가이드 & 팁 피드 -->
       <section class="lg:col-span-8 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
-            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
               오늘의 여행 가이드 & 팁
             </h2>
-            <span class="text-xs text-slate-400 font-medium">최신 업데이트 순</span>
+            <span class="text-xs text-slate-400 font-semibold">최신 업데이트 순</span>
           </div>
 
           <!-- 아티클 리스트 -->
@@ -174,20 +223,20 @@
                       다낭 미케비치 가성비 오션뷰 숙소 BEST 3: 보코 마 벨 vs 살라 vs 모나크 위치 및 스펙 비교
                     </h3>
                   </a>
-                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
+                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
                     다낭 해변로 일대에서 파노라마 바다 전망을 확보하면서도 숙박비를 절감할 수 있는 1박 10만 원 안팎의 검증된 숙소 3곳의 객실 제원과 보행 동선을 확인해 보세요.
                   </p>
                 </div>
-                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
                   <span>2027년 1월 1일</span>
-                  <span>읽는 시간 3분</span>
+                  <span>읽는 시간 약 3분</span>
                 </div>
               </div>
             </article>
 
-            <!-- 2번 글: 오사카 3박 4일 -->
+            <!-- 2번 글: 피클 V3 신규 오사카 글 완벽 연동 ★★★ -->
             <article class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center">
-              <a href="/osaka-guide.html" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
+              <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
                 <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80" 
                      alt="오사카 도톤보리 야경" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-slate-900/80 text-white text-[11px] font-bold backdrop-blur-sm">
@@ -196,18 +245,18 @@
               </a>
               <div class="flex-1 flex flex-col justify-between w-full">
                 <div>
-                  <a href="/osaka-guide.html" class="block">
+                  <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="block">
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
-                      오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리
+                      오사카 처음이라면 이대로만 가세요! 3박 4일 실패 없는 황금 동선과 숙소 위치 추천
                     </h3>
                   </a>
-                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
-                    오사카 3박 4일을 난바·신사이바시, 오사카성·우메다, 교토 당일치기, 귀국 쇼핑까지 네 권역으로 나눠 이동 시간과 요금을 공식 안내 기준으로 정리한 동선 가이드입니다.
+                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
+                    도톤보리 네온사인 야경부터 공항 직행 라피트, 난바 vs 우메다 숙소 선택 기준까지 처음 오사카를 찾는 여행자를 위한 실패 없는 3박 4일 일정입니다.
                   </p>
                 </div>
-                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
                   <span>2027년 1월 1일</span>
-                  <span>읽는 시간 4분</span>
+                  <span>읽는 시간 약 4분</span>
                 </div>
               </div>
             </article>
@@ -222,11 +271,11 @@
         <!-- 실시간 인기 가이드 TOP 2 -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               실시간 인기 가이드
             </h3>
-            <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            <span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
               TOP 2
             </span>
           </div>
@@ -242,11 +291,11 @@
                    alt="다낭" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
             </a>
 
-            <!-- 2위 -->
-            <a href="/osaka-guide.html" class="flex items-center gap-3 group pt-3 border-t border-slate-100">
+            <!-- 2위 (피클 신규 글 연결) -->
+            <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="flex items-center gap-3 group pt-3 border-t border-slate-100">
               <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">2</span>
               <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 flex-1">
-                오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토·쇼핑
+                오사카 처음이라면 이대로만! 3박 4일 실패 없는 황금 동선
               </p>
               <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=120&q=80" 
                    alt="오사카" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
@@ -258,21 +307,21 @@
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60 flex flex-col justify-between flex-1">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
                 EXCLUSIVE PARTNERSHIP
               </span>
-              <span class="text-[11px] text-slate-400">공식 제휴 특가</span>
+              <span class="text-[11px] text-slate-400 font-medium">공식 제휴 특가</span>
             </div>
             <h4 class="text-base sm:text-lg font-black tracking-tight mb-1.5">
               전 세계 숙소 & 투어 시크릿 할인
             </h4>
-            <p class="text-xs text-slate-300 leading-relaxed mb-5">
+            <p class="text-xs text-slate-300 leading-relaxed mb-5 font-normal">
               다소니 독자 전용 아고다 최대 12% 추가 할인 및 클룩 현지 액티비티 즉시 할인 쿠폰팩을 제공합니다.
             </p>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <a href="https://www.agoda.com" target="_blank" rel="sponsored nofollow" 
-               class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs text-center transition-colors flex items-center justify-center gap-1 shadow-sm">
+               class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs text-center transition-colors flex items-center justify-center gap-1 shadow-sm">
               <span>아고다 쿠폰</span>
               <span class="text-[10px]">↗</span>
             </a>
@@ -289,28 +338,28 @@
     </div>
   </main>
 
-  <!-- ================= 03. 글로벌 푸터 (뱃지/설명문구 영구 삭제, 클린 미니멀 완성) ================= -->
+  <!-- ================= 03. 글로벌 푸터 ================= -->
   <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 px-4 sm:px-6 mt-16">
     <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       
-      <!-- 좌측 로고 (불필요한 뱃지 및 설명 텍스트 전면 삭제) -->
+      <!-- 좌측 로고 -->
       <div>
         <span class="text-xl font-black tracking-tight text-white">DASONI</span>
       </div>
 
       <!-- 우측 약관 및 방침 링크 -->
-      <div class="flex items-center gap-6 text-xs text-slate-300">
-        <a href="/terms.html" class="hover:text-emerald-400 transition-colors font-medium">이용약관</a>
+      <div class="flex items-center gap-6 text-xs text-slate-300 font-medium">
+        <a href="/terms.html" class="hover:text-emerald-400 transition-colors">이용약관</a>
         <span class="text-slate-700">|</span>
-        <a href="/privacy.html" class="hover:text-emerald-400 transition-colors font-medium">개인정보처리방침</a>
+        <a href="/privacy.html" class="hover:text-emerald-400 transition-colors">개인정보처리방침</a>
         <span class="text-slate-700">|</span>
-        <a href="mailto:contact@dasonitrip.com" class="hover:text-emerald-400 transition-colors font-medium">문의하기</a>
+        <a href="mailto:contact@dasonitrip.com" class="hover:text-emerald-400 transition-colors">문의하기</a>
       </div>
 
     </div>
 
-    <!-- 최하단 공정위 제휴 고지 및 저작권 -->
-    <div class="max-w-[1240px] mx-auto mt-6 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 leading-relaxed">
+    <!-- 최하단 공정위 고지 -->
+    <div class="max-w-[1240px] mx-auto mt-6 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 leading-relaxed font-normal">
       <p class="mb-1 text-slate-400">
         ※ 본 사이트에 게시된 콘텐츠는 제휴마케팅 활동의 일환으로 예약 링크 경유 시 일정액의 수수료를 제공받을 수 있으며, 예약자에게 추가 비용은 발생하지 않습니다.
       </p>

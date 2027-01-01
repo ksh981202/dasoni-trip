@@ -24,32 +24,31 @@ export async function onRequestGet(context) {
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 3. [핵심 박멸] 이중 중첩 그리드 껍데기 통째로 잘라내기
+  // 3. 본문 정제: 본문을 중간에 잘라먹는 위험한 indexOf('<aside') 완전 삭제!
   let cleanBody = rawData;
 
-  // 제목/발행일이 시작되는 순수 콘텐츠 영역 이전의 모든 쓰레기 태그(이중 main, 이중 grid 등) 강제 절삭
+  // 제목/발행일 이전의 쓰레기 태그만 안전하게 시작점 맞추기
   const startIdx = cleanBody.indexOf('<div class="pb-6 mb-8 border-b');
   if (startIdx !== -1) {
     cleanBody = cleanBody.substring(startIdx);
   }
 
-  // 뒤쪽에 붙은 옛날 사이드바, 푸터, 닫는 껍데기 태그 강제 절삭
-  const endIdx = cleanBody.indexOf('<!-- 우측 사이드바');
-  if (endIdx !== -1) {
-    cleanBody = cleanBody.substring(0, endIdx);
-  }
-  const asideIdx = cleanBody.indexOf('<aside');
-  if (asideIdx !== -1) {
-    cleanBody = cleanBody.substring(0, asideIdx);
-  }
-  const footerIdx = cleanBody.indexOf('<footer');
-  if (footerIdx !== -1) {
-    cleanBody = cleanBody.substring(0, footerIdx);
-  }
+  // 외곽 프레임만 정확히 제거 (본문 내부 보호)
+  cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
+  cleanBody = cleanBody.replace(/<header[\s\S]*?<\/header>/gi, "");
+  cleanBody = cleanBody.replace(/<footer[\s\S]*?<\/footer>/gi, "");
+  cleanBody = cleanBody.replace(/<\/body>[\s\S]*?<\/html>/i, "");
+  cleanBody = cleanBody.replace(/<div class="footer[\s\S]*?<\/div>/gi, "");
+  cleanBody = cleanBody.replace(/DASONI\s*—\s*Editorial DataLab[\s\S]*?rights reserved\./gi, "");
 
-  // 남은 잔여 껍데기 정리
-  cleanBody = cleanBody.replace(/<\/main>[\s\S]*$/gi, "");
-  cleanBody = cleanBody.replace(/<\/body>[\s\S]*$/gi, "");
+  // 본문 뒤에 붙은 옛날 사이드바만 특정하여 제거
+  cleanBody = cleanBody.replace(/<aside class="lg:col-span-4[\s\S]*?<\/aside>/gi, "");
+  cleanBody = cleanBody.replace(/<!--\s*우측 사이드바[\s\S]*?<\/aside>/gi, "");
+
+  // 레이아웃 껍데기 및 폭 제한 태그 해제
+  cleanBody = cleanBody.replace(/<main[^>]*>/gi, "");
+  cleanBody = cleanBody.replace(/<\/main>/gi, "");
+  cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
   // 4. 메인과 100% 동일한 공식 12그리드 단일 조립
@@ -155,8 +154,8 @@ export async function onRequestGet(context) {
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 이중 테두리 없이 8열을 100% 꽉 채우는 본문 카드 -->
-      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full">
+      <!-- [좌측 8열]: 잘림 없는 온전한 본문 카드 -->
+      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
         ${cleanBody}
       </article>
 
@@ -175,22 +174,22 @@ export async function onRequestGet(context) {
             </span>
           </div>
           <div class="space-y-3.5">
-            <a href="/posts/danang-mykhe-oceanview-hotel-guide.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
+            <a href="/posts/paris-eiffel-tower-photo-spots-halfday-course.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
               <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">1</span>
               <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
-                다낭 숙소 어디로 잡을까요? 미케비치·한강·호이안 가성비 오션뷰 리조트 스펙 완벽 비교
+                파리 에펠탑 인생샷 동선: 트로카데로부터 센강 유람선까지 실패 없는 반일 코스
               </p>
             </a>
-            <a href="/posts/gangneung-2n3d-travel-guide.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
+            <a href="/posts/yosemite-falls-mist-trail-1day-itinerary.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
               <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">2</span>
               <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
-                강릉 2박 3일 여행지 이렇게 준비 해 보세요: KTX 시간표부터 오션뷰 숙소 총정리
+                요세미티 폭포 1일 트레킹 코스: 로어·어퍼 폭포와 미스트 트레일 최적 동선
               </p>
             </a>
-            <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
+            <a href="/posts/busan-haeundae-gijang-2n3d-itinerary-budget.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
               <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">3</span>
               <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
-                오사카 처음이라면 이대로만 가세요! 3박 4일 실패 없는 황금 동선과 숙소 위치 추천
+                부산 2박 3일 여행 코스: 해운대·기장 동선과 경비 총정리
               </p>
             </a>
           </div>
@@ -227,7 +226,7 @@ export async function onRequestGet(context) {
     </div>
   </main>
 
-  <!-- ================= 03. 메인과 동일한 글로벌 푸터 ================= -->
+  <!-- ================= 03. 공식 글로벌 푸터 ================= -->
   <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 px-4 sm:px-6 mt-16 w-full">
     <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       <div>

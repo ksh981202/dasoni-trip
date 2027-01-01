@@ -201,6 +201,9 @@
             <!-- 실시간 기사 카드가 동적으로 렌더링됩니다 -->
           </div>
 
+          <!-- [추가] 하단 페이지네이션 번호 영역 -->
+          <div id="pagination-container" class="flex items-center justify-center gap-2 mt-10 pt-6 border-t border-slate-200/80"></div>
+
           <!-- 빈 카테고리 선택 시 안내 박스 -->
           <div id="empty-state" class="hidden py-16 text-center bg-white rounded-2xl border border-slate-200/80">
             <span class="text-3xl mb-3 block">🏝️</span>
@@ -287,13 +290,133 @@
     </div>
   </footer>
 
-  <!-- ================= 자바스크립트: 더미 완전 배제 & 100% 실데이터 연동 ================= -->
+  <!-- ================= 자바스크립트: 6개 페이지네이션 + 피클 줄바꿈 적용 ================= -->
   <script>
     let rawArticles = [];
     let rollingPool = [];
+    let currentFilteredArticles = [];
+    let currentSelectedCategory = '전체';
+    let currentPage = 1;
+    const PAGE_SIZE = 6; // 한 페이지에 노출할 글 수량
+
+    // 페이지네이션 포함 카드 렌더링 함수
+    function renderPagedArticles() {
+      const container = document.getElementById('articles-container');
+      const emptyBox = document.getElementById('empty-state');
+      const paginationBox = document.getElementById('pagination-container');
+      const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+
+      if (!currentFilteredArticles || currentFilteredArticles.length === 0) {
+        container.innerHTML = '';
+        if (emptyBox) emptyBox.classList.remove('hidden');
+        if (paginationBox) paginationBox.innerHTML = '';
+        return;
+      }
+
+      if (emptyBox) emptyBox.classList.add('hidden');
+
+      // 총 페이지 수 계산
+      const totalPages = Math.ceil(currentFilteredArticles.length / PAGE_SIZE);
+      if (currentPage > totalPages) currentPage = 1;
+
+      // 현재 페이지 6개만 슬라이스
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pagedItems = currentFilteredArticles.slice(startIdx, startIdx + PAGE_SIZE);
+
+      // 카드 리스트 출력 (피클 요청: whitespace-pre-line 적용)
+      container.innerHTML = pagedItems.map(item => {
+        const targetUrl = isLocal && !item.url.startsWith('http') ? `https://dasonitrip.com${item.url}` : item.url;
+        return `
+          <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="${item.category}">
+            <a href="${targetUrl}" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group bg-slate-100">
+              <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold backdrop-blur-sm shadow-sm">
+                ${item.category}
+              </span>
+            </a>
+            <div class="flex-1 flex flex-col justify-between w-full">
+              <div>
+                <a href="${targetUrl}" class="block">
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
+                    ${item.title}
+                  </h3>
+                </a>
+                <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal whitespace-pre-line">
+                  ${item.description}
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
+                <span>${item.published_at} 발행</span>
+                <span>읽는 시간 약 4분</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 하단 페이지네이션 번호 렌더링
+      if (paginationBox) {
+        if (totalPages <= 1) {
+          paginationBox.innerHTML = '';
+          return;
+        }
+
+        let pageHtml = '';
+        
+        // 이전 버튼 (<)
+        if (currentPage > 1) {
+          pageHtml += `
+            <button onclick="goToPage(${currentPage - 1})" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors">
+              이전
+            </button>
+          `;
+        }
+
+        // 페이지 번호 (1, 2, 3...)
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === currentPage) {
+            pageHtml += `
+              <button class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 text-white font-black text-xs shadow-sm">
+                ${i}
+              </button>
+            `;
+          } else {
+            pageHtml += `
+              <button onclick="goToPage(${i})" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-xs transition-colors">
+                ${i}
+              </button>
+            `;
+          }
+        }
+
+        // 다음 버튼 (>)
+        if (currentPage < totalPages) {
+          pageHtml += `
+            <button onclick="goToPage(${currentPage + 1})" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors">
+              다음
+            </button>
+          `;
+        }
+
+        paginationBox.innerHTML = pageHtml;
+      }
+    }
+
+    // 페이지 이동 함수
+    function goToPage(page) {
+      currentPage = page;
+      renderPagedArticles();
+      const mainGrid = document.querySelector('main');
+      if (mainGrid) {
+        mainGrid.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
 
     // 카테고리 필터링 함수
     function filterCategory(category, btnElement) {
+      currentSelectedCategory = category;
+      currentPage = 1; // 카테고리 변경 시 항상 1페이지로 리셋
+
       if (btnElement) {
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active', 'text-emerald-600'));
         btnElement.classList.add('active', 'text-emerald-600');
@@ -302,53 +425,56 @@
       const label = document.getElementById('current-category-label');
       const countLabel = document.getElementById('article-count-label');
       const emptyBox = document.getElementById('empty-state');
-      const articles = document.querySelectorAll('.article-card');
-      let visibleCount = 0;
 
       label.innerText = (category === '전체') ? '오늘의 여행 가이드 & 팁' : `${category} 추천 가이드`;
 
-      articles.forEach(card => {
-        const itemCategory = card.getAttribute('data-category');
-        if (category === '전체' || itemCategory === category) {
-          card.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+      if (category === '전체') {
+        currentFilteredArticles = [...rawArticles];
+      } else {
+        currentFilteredArticles = rawArticles.filter(item => item.category === category);
+      }
 
-      if (visibleCount === 0) {
+      if (currentFilteredArticles.length === 0) {
         emptyBox.classList.remove('hidden');
         document.getElementById('empty-category-title').innerText = `[${category}] 카테고리의 가이드가 준비 중입니다`;
         countLabel.innerText = '0편';
       } else {
         emptyBox.classList.add('hidden');
-        countLabel.innerText = `최신 업데이트 ${visibleCount}편`;
+        countLabel.innerText = `최신 업데이트 ${currentFilteredArticles.length}편`;
       }
+
+      renderPagedArticles();
     }
 
     // 검색 필터링
     function searchFilter(keyword) {
-      const articles = document.querySelectorAll('.article-card');
+      currentPage = 1;
       const emptyBox = document.getElementById('empty-state');
-      let visibleCount = 0;
+      const countLabel = document.getElementById('article-count-label');
+      const trimmed = keyword.toLowerCase().trim();
 
-      articles.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        if (text.includes(keyword.toLowerCase().trim())) {
-          card.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          card.classList.add('hidden');
-        }
+      if (!trimmed) {
+        filterCategory(currentSelectedCategory);
+        return;
+      }
+
+      currentFilteredArticles = rawArticles.filter(item => {
+        const titleMatch = item.title ? item.title.toLowerCase().includes(trimmed) : false;
+        const descMatch = item.description ? item.description.toLowerCase().includes(trimmed) : false;
+        const catMatch = item.category ? item.category.toLowerCase().includes(trimmed) : false;
+        return titleMatch || descMatch || catMatch;
       });
 
-      if (visibleCount === 0) {
+      if (currentFilteredArticles.length === 0) {
         emptyBox.classList.remove('hidden');
         document.getElementById('empty-category-title').innerText = `'${keyword}' 검색 결과가 없습니다`;
+        countLabel.innerText = '0편';
       } else {
         emptyBox.classList.add('hidden');
+        countLabel.innerText = `검색 결과 ${currentFilteredArticles.length}편`;
       }
+
+      renderPagedArticles();
     }
 
     function openDrawer() {
@@ -364,7 +490,7 @@
       searchBar.classList.toggle('hidden');
     }
 
-    // [핵심 수정] 더미 복구 배열 완전 삭제 -> 실제 피클 발행 글만 100% 수신
+    // 피클 발행 글 데이터 수신 및 초기화
     async function syncArticlesFromKV() {
       try {
         // 1. Cloudflare Functions API 시도
@@ -390,7 +516,6 @@
         const countLabel = document.getElementById('article-count-label');
         const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
 
-        // [핵심] 글이 0개일 때는 더미를 절대 주입하지 않고 깨끗한 빈 화면 노출
         if (!Array.isArray(rawArticles) || rawArticles.length === 0) {
           container.innerHTML = '';
           if (emptyBox) emptyBox.classList.remove('hidden');
@@ -399,41 +524,13 @@
           return;
         }
 
-        // 실제 글이 있을 때만 렌더링
         if (emptyBox) emptyBox.classList.add('hidden');
         countLabel.innerText = `최신 업데이트 ${rawArticles.length}편`;
 
-        container.innerHTML = rawArticles.map(item => {
-          const targetUrl = isLocal && !item.url.startsWith('http') ? `https://dasonitrip.com${item.url}` : item.url;
-          return `
-            <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="${item.category}">
-              <a href="${targetUrl}" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group bg-slate-100">
-                <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'" />
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold backdrop-blur-sm shadow-sm">
-                  ${item.category}
-                </span>
-              </a>
-              <div class="flex-1 flex flex-col justify-between w-full">
-                <div>
-                  <a href="${targetUrl}" class="block">
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
-                      ${item.title}
-                    </h3>
-                  </a>
-                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
-                    ${item.description}
-                  </p>
-                </div>
-                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
-                  <span>${item.published_at} 발행</span>
-                  <span>읽는 시간 약 4분</span>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
+        // 전체 카테고리 기본 필터 적용 및 렌더링
+        currentFilteredArticles = [...rawArticles];
+        renderPagedArticles();
 
-        filterCategory('전체', document.getElementById('nav-btn-all'));
         initRecommendRolling(rawArticles, isLocal);
 
       } catch (err) {

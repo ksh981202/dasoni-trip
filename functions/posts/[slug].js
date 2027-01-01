@@ -201,7 +201,7 @@ export async function onRequestGet(context) {
       <!-- [우측 4열]: 본문 바로 옆에 붙는 사이드바 (추천 여행 + 제휴 배너) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
-        <!-- 지금 떠나기 좋은 추천 여행 -->
+        <!-- 지금 떠나기 좋은 추천 여행 (모바일 가독성 대폭 향상 적용) -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
             <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
@@ -212,22 +212,22 @@ export async function onRequestGet(context) {
               PICK 5
             </span>
           </div>
-          <div class="space-y-3.5">
-            <a href="/posts/paris-eiffel-tower-photo-spots-halfday-course.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
-              <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">1</span>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
+          <div class="space-y-3">
+            <a href="/posts/paris-eiffel-tower-photo-spots-halfday-course.html" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-slate-50 transition-colors group">
+              <span class="w-7 h-7 rounded-full bg-brand-50 text-brand-700 text-xs sm:text-sm font-black flex items-center justify-center flex-shrink-0 border border-brand-200">1</span>
+              <p class="text-sm sm:text-[15px] font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-relaxed flex-1">
                 파리 에펠탑 인생샷 동선: 트로카데로부터 센강 유람선까지 실패 없는 반일 코스
               </p>
             </a>
-            <a href="/posts/yosemite-falls-mist-trail-1day-itinerary.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
-              <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">2</span>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
+            <a href="/posts/yosemite-falls-mist-trail-1day-itinerary.html" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-slate-50 transition-colors group">
+              <span class="w-7 h-7 rounded-full bg-brand-50 text-brand-700 text-xs sm:text-sm font-black flex items-center justify-center flex-shrink-0 border border-brand-200">2</span>
+              <p class="text-sm sm:text-[15px] font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-relaxed flex-1">
                 요세미티 폭포 1일 트레킹 코스: 로어·어퍼 폭포와 미스트 트레일 최적 동선
               </p>
             </a>
-            <a href="/posts/busan-haeundae-gijang-2n3d-itinerary-budget.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
-              <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">3</span>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug flex-1">
+            <a href="/posts/busan-haeundae-gijang-2n3d-itinerary-budget.html" class="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-slate-50 transition-colors group">
+              <span class="w-7 h-7 rounded-full bg-brand-50 text-brand-700 text-xs sm:text-sm font-black flex items-center justify-center flex-shrink-0 border border-brand-200">3</span>
+              <p class="text-sm sm:text-[15px] font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-relaxed flex-1">
                 부산 2박 3일 여행 코스: 해운대·기장 동선과 경비 총정리
               </p>
             </a>

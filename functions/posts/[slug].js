@@ -24,10 +24,8 @@ export async function onRequestGet(context) {
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 3. 본문 정제: 제목/날짜/요약박스는 그대로 살리고, 외곽의 껍데기만 안전하게 도려냄
+  // 3. 본문 정제: 외곽 프레임만 깔끔하게 제거
   let cleanBody = rawData;
-
-  // 외곽 프레임(헤더, 사이드바, 푸터, HTML 껍데기) 제거
   cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
   cleanBody = cleanBody.replace(/<header[\s\S]*?<\/header>/gi, "");
   cleanBody = cleanBody.replace(/<aside[\s\S]*?<\/aside>/gi, "");
@@ -35,17 +33,9 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<\/body>[\s\S]*?<\/html>/i, "");
   cleanBody = cleanBody.replace(/<div class="footer[\s\S]*?<\/div>/gi, "");
   cleanBody = cleanBody.replace(/DASONI\s*—\s*Editorial DataLab[\s\S]*?rights reserved\./gi, "");
-
-  // 본문 외곽을 좁아터지게 만들던 옛날 레이아웃 태그 안전 삭제
-  cleanBody = cleanBody.replace(/<main[^>]*>/gi, "");
-  cleanBody = cleanBody.replace(/<\/main>/gi, "");
-  cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
-  cleanBody = cleanBody.replace(/<article[^>]*>/gi, "");
-  cleanBody = cleanBody.replace(/<\/article>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
-  cleanBody = cleanBody.replace(/max-w-2xl|max-w-3xl|max-w-4xl|max-w-5xl/gi, "w-full");
 
-  // 4. 메인 홈(index.html)과 100% 동일한 완성형 12그리드 조립
+  // 4. 메인과 100% 동일한 12그리드 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -92,13 +82,13 @@ export async function onRequestGet(context) {
       background-color: #f1f5f9;
       color: #059669 !important;
     }
-    .post-content p {
+    .article-wrap p {
       margin-bottom: 1.25rem;
       line-height: 1.85;
       color: #334155;
       word-break: keep-all;
     }
-    .post-content table {
+    .article-wrap table {
       width: 100%;
       border-collapse: collapse;
     }
@@ -106,7 +96,7 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 공식 글로벌 헤더 (메인과 100% 동일) ================= -->
+  <!-- ================= 01. 공식 글로벌 헤더 ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
       <a href="/" class="flex items-center flex-shrink-0 group">
@@ -131,16 +121,16 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <!-- ================= 02. 공식 12그리드 (좌 8열 꽉 찬 본문 / 우 4열 사이드바) ================= -->
+  <!-- ================= 02. 메인과 동일한 12그리드 레이아웃 ================= -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 메인 홈처럼 폭을 꽉 채우는 본문 카드 -->
-      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed post-content w-full">
+      <!-- [좌측 8열]: 본문 카드 영역 (section 태그로 안전 래핑) -->
+      <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full">
         ${cleanBody}
-      </article>
+      </section>
 
-      <!-- [우측 4열]: 고정 사이드바 (추천 여행 + 제휴 배너) -->
+      <!-- [우측 4열]: 고정 사이드바 (추천 여행 + 제휴 배너 정상 복구) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
         <!-- 지금 떠나기 좋은 추천 여행 -->
@@ -207,7 +197,7 @@ export async function onRequestGet(context) {
     </div>
   </main>
 
-  <!-- ================= 03. 공식 글로벌 푸터 (메인과 100% 동일) ================= -->
+  <!-- ================= 03. 공식 글로벌 푸터 ================= -->
   <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 px-4 sm:px-6 mt-16 w-full">
     <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       <div>

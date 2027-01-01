@@ -105,9 +105,22 @@ export async function onRequestGet(context) {
       color: #334155;
       word-break: keep-all;
     }
+
+    /* [핵심 해결] 모바일에서 표 글자가 세로로 찌그러지는 현상 완벽 방지 */
     .article-wrap table {
-      width: 100%;
-      border-collapse: collapse;
+      width: 100% !important;
+      min-width: 580px !important; /* 모바일에서도 표가 최소 580px을 유지하여 글자가 절대 안 찌그러짐 */
+      border-collapse: collapse !important;
+    }
+    .article-wrap th, .article-wrap td {
+      white-space: normal !important;
+      word-break: keep-all !important; /* 단어가 중간에 끊기지 않고 정상적으로 줄바꿈 */
+      padding: 10px 14px !important;
+      vertical-align: middle !important;
+    }
+    .article-wrap .overflow-x-auto {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important; /* 모바일에서 부드러운 가로 스와이프 터치 지원 */
     }
   </style>
 </head>

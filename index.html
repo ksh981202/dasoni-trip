@@ -182,8 +182,8 @@
       </div>
     </div>
 
-    <!-- 2단 본문 그리드 (원본 100% 동일) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <!-- 2단 본문 그리드 (items-start로 변경하여 우측 배너 늘어짐 완벽 차단) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
       <!-- [좌측 8열]: 피드 영역 -->
       <section class="lg:col-span-8 flex flex-col justify-between">
@@ -191,15 +191,15 @@
           <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
             <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
-              <span id="current-category-label">실시간 최신 여행 가이드</span>
+              <span id="current-category-label">오늘의 여행 가이드 & 팁</span>
             </h2>
             <span class="text-xs text-slate-400 font-semibold" id="article-count-label">최신 업데이트</span>
           </div>
 
-          <!-- 아티클 리스트 컨테이너 (피클이 발행하면 새 글 카드가 맨 위에 자동 노출됩니다) -->
+          <!-- 아티클 리스트 컨테이너 (피클 발행 글이 최신순으로 자동 렌더링됩니다) -->
           <div id="articles-container" class="space-y-5">
             
-            <!-- 기본 오사카 글 (원본 카드 디자인 100% 보존) -->
+            <!-- 기본 카드 예시 (동기화 전 백업용) -->
             <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="여행코스">
               <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
                 <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80" 
@@ -238,8 +238,8 @@
         </div>
       </section>
 
-      <!-- [우측 4열]: 실시간 인기 가이드 + 제휴마케팅 배너 (원본 100% 동일) -->
-      <aside class="lg:col-span-4 flex flex-col justify-between gap-6">
+      <!-- [우측 4열]: 실시간 인기 가이드 + 제휴마케팅 배너 (늘어짐 방지 및 sticky 고정) -->
+      <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
         
         <!-- 실시간 인기 가이드 -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
@@ -265,22 +265,20 @@
           </div>
         </div>
 
-        <!-- 제휴마케팅 배너 (아고다 & 클룩 시크릿 특가) -->
-        <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
-                EXCLUSIVE PARTNERSHIP
-              </span>
-              <span class="text-[11px] text-slate-400 font-medium">공식 제휴 특가</span>
-            </div>
-            <h4 class="text-base sm:text-lg font-black tracking-tight mb-1.5">
-              전 세계 숙소 & 투어 시크릿 할인
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed mb-5 font-normal">
-              다소니 독자 전용 아고다 최대 12% 추가 할인 및 클룩 현지 액티비티 즉시 할인 쿠폰팩을 제공합니다.
-            </p>
+        <!-- 제휴마케팅 배너 (flex-1 제거 및 독립 카드 비율로 완벽 고정) -->
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
+              EXCLUSIVE PARTNERSHIP
+            </span>
+            <span class="text-[11px] text-slate-400 font-medium">공식 제휴 특가</span>
           </div>
+          <h4 class="text-base sm:text-lg font-black tracking-tight mb-1.5">
+            전 세계 숙소 & 투어 시크릿 할인
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed mb-5 font-normal">
+            다소니 독자 전용 아고다 최대 12% 추가 할인 및 클룩 현지 액티비티 즉시 할인 쿠폰팩을 제공합니다.
+          </p>
           <div class="grid grid-cols-2 gap-2">
             <a href="https://www.agoda.com" target="_blank" rel="sponsored nofollow" 
                class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs text-center transition-colors flex items-center justify-center gap-1 shadow-sm">
@@ -337,7 +335,7 @@
       const articles = document.querySelectorAll('.article-card');
       let visibleCount = 0;
 
-      label.innerText = (category === '전체') ? '실시간 최신 여행 가이드' : `${category} 추천 가이드`;
+      label.innerText = (category === '전체') ? '오늘의 여행 가이드 & 팁' : `${category} 추천 가이드`;
 
       articles.forEach(card => {
         const itemCategory = card.getAttribute('data-category');
@@ -433,7 +431,7 @@
           </article>
         `).join('');
 
-        // [핵심 해결!] 첫 로딩 시 무조건 '전체' 카테고리가 기본으로 뜨도록 고정
+        // 첫 로딩 시 무조건 '전체' 카테고리가 기본으로 뜨도록 고정 (신규 글 누락 원천 차단)
         filterCategory('전체', document.getElementById('nav-btn-all'));
       } catch (err) {
         console.error("실시간 기사 동기화 대기 중");

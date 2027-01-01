@@ -18,24 +18,41 @@ export async function onRequestGet(context) {
   }
 
   // 2. 제목 및 설명 추출
-  let titleMatch = rawData.match(/<title>([\s\S]*?)<\/title>/i) || rawData.match(/<h1[\s\S]*?>([\s\S]*?)<\/h1>/i);
-  let pageTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").replace(" — 다소니트립", "").trim() : "다소니트립 여행 가이드";
+  let titleMatch = rawData.match(/<h1[\s\S]*?>([\s\S]*?)<\/h1>/i);
+  let pageTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : "다소니트립 여행 가이드";
 
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 3. 본문 정제: 외곽 프레임만 깔끔하게 제거
+  // 3. [핵심 박멸] 이중 중첩 그리드 껍데기 통째로 잘라내기
   let cleanBody = rawData;
-  cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
-  cleanBody = cleanBody.replace(/<header[\s\S]*?<\/header>/gi, "");
-  cleanBody = cleanBody.replace(/<aside[\s\S]*?<\/aside>/gi, "");
-  cleanBody = cleanBody.replace(/<footer[\s\S]*?<\/footer>/gi, "");
-  cleanBody = cleanBody.replace(/<\/body>[\s\S]*?<\/html>/i, "");
-  cleanBody = cleanBody.replace(/<div class="footer[\s\S]*?<\/div>/gi, "");
-  cleanBody = cleanBody.replace(/DASONI\s*—\s*Editorial DataLab[\s\S]*?rights reserved\./gi, "");
+
+  // 제목/발행일이 시작되는 순수 콘텐츠 영역 이전의 모든 쓰레기 태그(이중 main, 이중 grid 등) 강제 절삭
+  const startIdx = cleanBody.indexOf('<div class="pb-6 mb-8 border-b');
+  if (startIdx !== -1) {
+    cleanBody = cleanBody.substring(startIdx);
+  }
+
+  // 뒤쪽에 붙은 옛날 사이드바, 푸터, 닫는 껍데기 태그 강제 절삭
+  const endIdx = cleanBody.indexOf('<!-- 우측 사이드바');
+  if (endIdx !== -1) {
+    cleanBody = cleanBody.substring(0, endIdx);
+  }
+  const asideIdx = cleanBody.indexOf('<aside');
+  if (asideIdx !== -1) {
+    cleanBody = cleanBody.substring(0, asideIdx);
+  }
+  const footerIdx = cleanBody.indexOf('<footer');
+  if (footerIdx !== -1) {
+    cleanBody = cleanBody.substring(0, footerIdx);
+  }
+
+  // 남은 잔여 껍데기 정리
+  cleanBody = cleanBody.replace(/<\/main>[\s\S]*$/gi, "");
+  cleanBody = cleanBody.replace(/<\/body>[\s\S]*$/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
-  // 4. 메인과 100% 동일한 12그리드 조립
+  // 4. 메인과 100% 동일한 공식 12그리드 단일 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -96,7 +113,7 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 공식 글로벌 헤더 ================= -->
+  <!-- ================= 01. 메인과 동일한 공식 글로벌 헤더 ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-6">
       <a href="/" class="flex items-center flex-shrink-0 group">
@@ -121,16 +138,16 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <!-- ================= 02. 메인과 동일한 12그리드 레이아웃 ================= -->
+  <!-- ================= 02. 메인과 100% 동일한 단일 12그리드 ================= -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 본문 카드 영역 (section 태그로 안전 래핑) -->
-      <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full">
+      <!-- [좌측 8열]: 이중 테두리 없이 8열을 100% 꽉 채우는 본문 카드 -->
+      <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed article-wrap w-full">
         ${cleanBody}
-      </section>
+      </article>
 
-      <!-- [우측 4열]: 고정 사이드바 (추천 여행 + 제휴 배너 정상 복구) -->
+      <!-- [우측 4열]: 본문 바로 옆에 붙는 사이드바 (추천 여행 + 제휴 배너) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
         <!-- 지금 떠나기 좋은 추천 여행 -->
@@ -197,7 +214,7 @@ export async function onRequestGet(context) {
     </div>
   </main>
 
-  <!-- ================= 03. 공식 글로벌 푸터 ================= -->
+  <!-- ================= 03. 메인과 동일한 글로벌 푸터 ================= -->
   <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 px-4 sm:px-6 mt-16 w-full">
     <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
       <div>

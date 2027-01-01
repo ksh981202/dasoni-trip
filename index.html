@@ -69,19 +69,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drawer-transition { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-
-    /* 추천 여행 롤링 카드 페이드 애니메이션 */
-    .recommend-item {
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .fade-out {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    .fade-in {
-      opacity: 1;
-      transform: translateY(0);
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
@@ -224,7 +211,7 @@
         </div>
       </section>
 
-      <!-- [우측 4열]: 지금 떠나기 좋은 추천 여행 (카테고리 제거, 제목 2줄 노출) + 제휴마케팅 배너 -->
+      <!-- [우측 4열]: 지금 떠나기 좋은 추천 여행 (1시간 주기 고정 순환) + 제휴마케팅 배너 -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
         
         <!-- 지금 떠나기 좋은 추천 여행 박스 -->
@@ -239,13 +226,13 @@
             </span>
           </div>
 
-          <!-- 5개 롤링 컨테이너 -->
-          <div id="recommend-container" class="space-y-3.5 min-h-[280px]" onmouseenter="pauseRolling()" onmouseleave="resumeRolling()">
+          <!-- 1시간 단위 정적 5편 컨테이너 -->
+          <div id="recommend-container" class="space-y-3.5 min-h-[280px]">
             <div class="py-8 text-center text-xs text-slate-400">추천 여행을 불러오는 중입니다...</div>
           </div>
         </div>
 
-        <!-- 제휴마케팅 배너 -->
+        <!-- 제휴마케팅 배너 (늘어짐 완벽 차단 독립 카드) -->
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -300,11 +287,10 @@
     </div>
   </footer>
 
-  <!-- ================= 자바스크립트 ================= -->
+  <!-- ================= 자바스크립트: 로컬 404 방지 & 1시간 주기 추천 엔진 ================= -->
   <script>
     let rawArticles = [];
     let rollingPool = [];
-    let rollingTimer = null;
 
     // 카테고리 필터링 함수
     function filterCategory(category, btnElement) {
@@ -378,7 +364,7 @@
       searchBar.classList.toggle('hidden');
     }
 
-    // 기사 데이터 수신 (로컬 127.0.0.1 및 라이브 100% 호환)
+    // [로컬 및 라이브 100% 호환] 기사 데이터 수신 및 로컬 404 원천 차단
     async function syncArticlesFromKV() {
       try {
         // 1. Cloudflare Functions API 시도
@@ -403,20 +389,11 @@
         if (!Array.isArray(rawArticles) || rawArticles.length === 0) {
           rawArticles = [
             {
-              slug: "shibuya-sky-sunset-time-booking-tips",
-              title: "도쿄 시부야 스카이 전망대 방문 전 필수 체크: 일몰 명당 시간대와 예약 팁 총정리",
-              category: "여행지",
-              description: "도쿄 시부야 스카이 전망대의 일몰 명당 시간대와 예약 오픈 시점, 최신 입장료와 입구 접근 동선 정리",
-              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10.jpg/1920px-Tokyo_Shibuya_Scramble_Crossing_2018-10.jpg",
-              published_at: "2027-01-01",
-              url: "/posts/shibuya-sky-sunset-time-booking-tips.html"
-            },
-            {
               slug: "danang-mykhe-oceanview-hotel-guide",
               title: "다낭 숙소 어디로 잡을까요? 미케비치·한강·호이안 가성비 오션뷰 리조트 스펙 완벽 비교",
               category: "여행의 발견",
               description: "다낭 숙소를 미케비치 해변, 한강 시내, 호이안 올드타운 세 권역으로 나눠 비교한 가성비 오션뷰 호텔 가이드",
-              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg/1920px-My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg",
+              thumbnail: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
               published_at: "2027-01-01",
               url: "/posts/danang-mykhe-oceanview-hotel-guide.html"
             },
@@ -425,7 +402,7 @@
               title: "강릉 2박 3일 여행지 이렇게 준비 해 보세요: KTX 시간표부터 오션뷰 숙소 총정리",
               category: "여행코스",
               description: "강릉 2박 3일 황금 동선과 경포해변·안목·강릉역 숙소 권역 비교 가이드",
-              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Gyeongpo_Beach_2.jpg/1920px-Gyeongpo_Beach_2.jpg",
+              thumbnail: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
               published_at: "2027-01-01",
               url: "/posts/gangneung-2n3d-travel-guide.html"
             },
@@ -434,7 +411,7 @@
               title: "오사카 처음이라면 이대로만 가세요! 3박 4일 실패 없는 황금 동선과 숙소 위치 추천",
               category: "여행코스",
               description: "오사카 3박 4일 황금 동선과 난바·우메다 숙소 선택 기준, 라피트 예약 포인트 정리",
-              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg",
+              thumbnail: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80",
               published_at: "2027-01-01",
               url: "/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html"
             },
@@ -443,58 +420,76 @@
               title: "오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리",
               category: "여행코스",
               description: "오사카 3박 4일 일정을 난바, 오사카성, 교토 당일치기까지 네 권역으로 나눈 공식 안내",
-              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg",
+              thumbnail: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80",
               published_at: "2027-01-01",
               url: "/posts/osaka-3n4d-optimal-itinerary-guide.html"
             }
           ];
         }
 
+        const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+
         // 1. 좌측 8열 메인 피드 렌더링
         const container = document.getElementById('articles-container');
-        container.innerHTML = rawArticles.map(item => `
-          <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="${item.category}">
-            <a href="${item.url}" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
-              <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold backdrop-blur-sm shadow-sm">
-                ${item.category}
-              </span>
-            </a>
-            <div class="flex-1 flex flex-col justify-between w-full">
-              <div>
-                <a href="${item.url}" class="block">
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
-                    ${item.title}
-                  </h3>
-                </a>
-                <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
-                  ${item.description}
-                </p>
+        container.innerHTML = rawArticles.map(item => {
+          const targetUrl = isLocal && !item.url.startsWith('http') ? `https://dasonitrip.com${item.url}` : item.url;
+          return `
+            <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="${item.category}">
+              <a href="${targetUrl}" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group bg-slate-100">
+                <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80'" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold backdrop-blur-sm shadow-sm">
+                  ${item.category}
+                </span>
+              </a>
+              <div class="flex-1 flex flex-col justify-between w-full">
+                <div>
+                  <a href="${targetUrl}" class="block">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
+                      ${item.title}
+                    </h3>
+                  </a>
+                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
+                    ${item.description}
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
+                  <span>${item.published_at} 발행</span>
+                  <span>읽는 시간 약 4분</span>
+                </div>
               </div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
-                <span>${item.published_at} 발행</span>
-                <span>읽는 시간 약 4분</span>
-              </div>
-            </div>
-          </article>
-        `).join('');
+            </article>
+          `;
+        }).join('');
 
         // 첫 로딩 시 전체 카테고리 활성화
         filterCategory('전체', document.getElementById('nav-btn-all'));
 
-        // 2. 우측 4열: 지금 떠나기 좋은 추천 여행 롤링 초기화
-        initRecommendRolling(rawArticles);
+        // 2. 우측 4열: 1시간 주기 고정 추천 엔진 가동
+        initRecommendRolling(rawArticles, isLocal);
 
       } catch (err) {
         console.error("기사 동기화 완료:", err);
       }
     }
 
-    // 추천 여행 롤링 엔진 (카테고리 분산 + 무작위 선별)
-    function initRecommendRolling(articles) {
+    // [1시간 주기 고정 엔진] 10초 롤링 삭제 -> 매 정시마다 새로운 5편 조합 자동 고정
+    function initRecommendRolling(articles, isLocal) {
       if (!articles || articles.length === 0) return;
 
-      const shuffled = [...articles].sort(() => 0.5 - Math.random());
+      // 1시간 단위 고정 시드 (같은 1시간 동안에는 새로고침해도 동일한 5편이 차분하게 고정)
+      const now = new Date();
+      const hourSeed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate() + now.getHours();
+
+      function pseudoRandom(seed) {
+        const x = Math.sin(seed++) * 10000;
+        return x - Math.floor(x);
+      }
+
+      const shuffled = [...articles].sort((a, b) => {
+        return pseudoRandom(hourSeed + a.title.length) - 0.5;
+      });
+
+      // 카테고리 분산 5편 선별
       const selected = [];
       const usedCategories = new Set();
 
@@ -513,55 +508,39 @@
       }
 
       rollingPool = selected;
-      renderRecommendList();
-      startRollingTimer();
+      renderRecommendList(isLocal);
     }
 
-    // [수정 완료] 카테고리 태그 제거 및 제목 2줄(line-clamp-2) 노출 + 이미지 깨짐 방지 onerror 탑재
-    function renderRecommendList() {
+    // 추천 여행 5편 리스트 렌더링 (카테고리 제거, 제목 2줄 노출, 움직임 없음)
+    function renderRecommendList(isLocal) {
       const container = document.getElementById('recommend-container');
       if (!container || rollingPool.length === 0) return;
 
-      container.innerHTML = rollingPool.map((item, idx) => `
-        <a href="${item.url}" class="recommend-item flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
-          <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">
-            ${idx + 1}
-          </span>
-          <div class="flex-1 min-w-0">
-            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
-              ${item.title}
-            </p>
-          </div>
-          <img src="${item.thumbnail}" alt="${item.title}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=120&q=80'" />
-        </a>
-      `).join('');
+      container.innerHTML = rollingPool.map((item, idx) => {
+        const targetUrl = isLocal && !item.url.startsWith('http') ? `https://dasonitrip.com${item.url}` : item.url;
+        return `
+          <a href="${targetUrl}" class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
+            <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">
+              ${idx + 1}
+            </span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
+                ${item.title}
+              </p>
+            </div>
+            <img src="${item.thumbnail}" alt="${item.title}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=120&q=80'" />
+          </a>
+        `;
+      }).join('');
     }
 
-    function startRollingTimer() {
-      if (rollingTimer) clearInterval(rollingTimer);
-      rollingTimer = setInterval(() => {
-        if (rollingPool.length > 1) {
-          const first = rollingPool.shift();
-          rollingPool.push(first);
-
-          const container = document.getElementById('recommend-container');
-          container.classList.add('fade-out');
-          setTimeout(() => {
-            renderRecommendList();
-            container.classList.remove('fade-out');
-            container.classList.add('fade-in');
-          }, 300);
-        }
-      }, 4500);
-    }
-
-    function pauseRolling() {
-      if (rollingTimer) clearInterval(rollingTimer);
-    }
-
-    function resumeRolling() {
-      startRollingTimer();
-    }
+    // 1시간 주기 자동 갱신 타이머 (3,600,000ms)
+    setInterval(() => {
+      if (rawArticles.length > 0) {
+        const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+        initRecommendRolling(rawArticles, isLocal);
+      }
+    }, 3600000);
 
     // 최초 진입 시 실행
     window.addEventListener('DOMContentLoaded', syncArticlesFromKV);

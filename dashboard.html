@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FactoryOS — 전체 사이트 무인 운영 관제 센터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      word-break: keep-all;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex antialiased select-none text-sm">
+
+  <!-- ========================================== -->
+  <!-- 1. 좌측 메인 내비게이션 사이드바 (절대 고정 규격) -->
+  <!-- ========================================== -->
+  <aside class="w-64 bg-[#0d131f] border-r border-slate-800 flex flex-col shrink-0 min-h-screen select-none">
+    <!-- 로고 영역 -->
+    <div class="h-20 flex items-center gap-3 px-6 border-b border-slate-800/80">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-emerald-500/20 shrink-0">
+        F
+      </div>
+      <div>
+        <div class="font-extrabold text-base tracking-tight text-white flex items-center gap-1.5">
+          FactoryOS
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PRO</span>
+        </div>
+        <div class="text-xs text-slate-400 font-medium tracking-wide">Operations Console</div>
+      </div>
+    </div>
+
+    <!-- 메뉴 리스트 -->
+    <div class="flex-1 px-4 py-6 space-y-7 overflow-y-auto">
+      <!-- 그룹 1: 관제 (현재 활성화) -->
+      <div>
+        <div class="px-3 mb-2.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">Overview</div>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20 shadow-sm transition-colors">
+            <span class="text-base">📊</span>
+            <span>통합 대시보드</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- 그룹 2: 사이트 관리 -->
+      <div>
+        <div class="px-3 mb-2.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">Blog Management</div>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="blog-manage.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">🌐</span>
+            <span>사이트 관리</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- 그룹 3: 콘텐츠 센터 (전체 발행 글 보관소 연동 완료) -->
+      <div>
+        <div class="px-3 mb-2.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">Content Center</div>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="content-dispatcher.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-emerald-400">⚡</span>
+            <span>자동 글감 관제탑</span>
+          </a>
+          <a href="content-archive.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">📑</span>
+            <span>전체 발행 글 보관소</span>
+          </a>
+          <a href="image-vault.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">📁</span>
+            <span>이미지 저장소 (WebP)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- 그룹 4: 발행 및 자동화 -->
+      <div>
+        <div class="px-3 mb-2.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">Publishing</div>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="publish-schedule.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">📅</span>
+            <span>24h 분산 스케줄</span>
+          </a>
+          <a href="draft-inspector.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">👁️</span>
+            <span>비상 검수실</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- 그룹 5: 시스템 & 비용 -->
+      <div>
+        <div class="px-3 mb-2.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">System & Cost</div>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="api-billing.html" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="text-base text-emerald-400">💳</span>
+              <span>API 비용 모니터링</span>
+            </div>
+          </a>
+          <a href="system-vault.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+            <span class="text-base text-slate-400">🔑</span>
+            <span>API 키 & 보안 금고</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 하단 워커 상태 -->
+    <div class="p-4 border-t border-slate-800/80 bg-[#0b0f19]">
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" id="sidebar-worker-dot"></span>
+          <span class="text-xs font-semibold text-slate-200">무인 파이프라인</span>
+        </div>
+        <span class="text-xs font-bold text-emerald-400" id="sidebar-worker-status">24h 가동중</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- 2. 우측 메인 콘텐츠 영역 -->
+  <!-- ========================================== -->
+  <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+    <!-- 상단 헤더 바 -->
+    <header class="h-20 bg-[#0d131f]/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-20 px-8 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-extrabold text-white tracking-tight">전체 사이트 무인 운영 관제 센터</h1>
+      </div>
+
+      <!-- 우측 종합 제어 타워 컨트롤 바 -->
+      <div class="flex items-center gap-3 shrink-0">
+        
+        <!-- [제어 1] 자동화 마스터 온/오프 스위처 -->
+        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="master-indicator-dot"></span>
+            <span class="text-xs font-semibold text-slate-300" id="master-indicator-label">자동화:</span>
+            <span class="text-xs font-extrabold text-emerald-400 font-mono mr-1" id="master-status-text">ON (정상 가동)</span>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="master-toggle" checked class="sr-only peer" onchange="toggleMasterAutomation(this.checked)">
+            <div class="w-10 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+          </label>
+        </div>
+
+        <!-- [제어 2] 원클릭 전 공정 강제 트리거 마스터 버튼 -->
+        <button onclick="runEntirePipelineNow()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs shadow-lg shadow-emerald-950/60 transition-all cursor-pointer">
+          <span>⚡</span>
+          <span>전체 파이프라인 즉시 가동</span>
+        </button>
+
+        <!-- [제어 3] 새 사이트 등록 -->
+        <button onclick="location.href='blog-manage.html'" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-all cursor-pointer">
+          <span>+</span>
+          <span>새 사이트 등록</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 대시보드 본문 패널 -->
+    <div class="p-8 space-y-8 max-w-[1600px] w-full mx-auto">
+
+      <!-- A. 4대 핵심 지표 요약 카드 -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm hover:border-slate-700 transition-colors">
+          <div class="text-sm font-bold text-slate-400">오늘자 AI 글감</div>
+          <div class="mt-3 text-3xl font-black text-white tracking-tight">
+            20 <span class="text-xl font-bold text-slate-400 font-normal">/ 20건</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm hover:border-slate-700 transition-colors">
+          <div class="text-sm font-bold text-slate-400">오늘 무인 발행</div>
+          <div class="mt-3 text-3xl font-black text-emerald-400 tracking-tight">
+            16 <span class="text-xl font-bold text-slate-400 font-normal">/ 20편</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm hover:border-slate-700 transition-colors">
+          <div class="text-sm font-bold text-slate-400">시스템 결함 여부</div>
+          <div class="mt-3 text-3xl font-black text-emerald-400 tracking-tight">
+            0 <span class="text-xl font-bold text-slate-400 font-normal">건</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm hover:border-slate-700 transition-colors">
+          <div class="text-sm font-bold text-slate-400">Gemini API 사용량</div>
+          <div class="mt-3 text-3xl font-black text-white tracking-tight">
+            42 <span class="text-xl font-bold text-slate-400 font-normal">/ 1,500회</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- B-1. 사이트별 오늘 무인 가동 현황 (개별 ON/OFF 스위치 탑재) -->
+      <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-white tracking-tight">사이트별 오늘 무인 가동 현황</h2>
+            <p class="text-xs text-slate-400 mt-0.5">원하지 않는 사이트는 스위치를 꺼두면 자동 포스팅 및 일괄 가동 시 발행에서 제외(스킵)됩니다.</p>
+          </div>
+          <a href="content-dispatcher.html" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+            <span>자동 글감 관제탑 열기</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <th class="py-3.5 px-4 text-center">사이트</th>
+                <th class="py-3.5 px-4 text-center">발행 현황</th>
+                <th class="py-3.5 px-4 text-center">총 발행</th>
+                <th class="py-3.5 px-4 text-center">자동 발행 통제</th>
+                <th class="py-3.5 px-4 text-center">설정</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-sm">
+
+              <!-- 1. 다소니트립 -->
+              <tr class="hover:bg-slate-800/30 transition-colors" id="row-dasoni">
+                <td class="py-4 px-4 text-center">
+                  <div class="font-bold text-white text-base">다소니트립</div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">dasoni-trip.com</div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span id="badge-dasoni" class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold text-xs border border-slate-700">
+                    1/2 완료 (오후 대기)
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold font-mono">
+                    142편
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <div class="inline-flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" checked class="sr-only peer site-toggle" data-domain="dasoni-trip.com" data-name="다소니트립" onchange="toggleSiteAuto('dasoni', this.checked, '다소니트립')">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                    <span id="status-dasoni" class="text-xs font-bold text-emerald-400 font-mono w-14 text-left">가동중</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <a href="blog-detail.html?domain=dasoni-trip.com" class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+                    상세 설정
+                  </a>
+                </td>
+              </tr>
+
+              <!-- 2. 크립토 알파 -->
+              <tr class="hover:bg-slate-800/30 transition-colors" id="row-crypto">
+                <td class="py-4 px-4 text-center">
+                  <div class="font-bold text-white text-base">크립토 알파</div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">crypto-alpha.net</div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span id="badge-crypto" class="inline-flex items-center px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-xs border border-emerald-500/20">
+                    2/2 완료
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold font-mono">
+                    98편
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <div class="inline-flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" checked class="sr-only peer site-toggle" data-domain="crypto-alpha.net" data-name="크립토 알파" onchange="toggleSiteAuto('crypto', this.checked, '크립토 알파')">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                    <span id="status-crypto" class="text-xs font-bold text-emerald-400 font-mono w-14 text-left">가동중</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <a href="blog-detail.html?domain=crypto-alpha.net" class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+                    상세 설정
+                  </a>
+                </td>
+              </tr>
+
+              <!-- 3. 퓨어 바이탈리티 -->
+              <tr class="hover:bg-slate-800/30 transition-colors" id="row-health">
+                <td class="py-4 px-4 text-center">
+                  <div class="font-bold text-white text-base">퓨어 바이탈리티</div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">pure-vitality.org</div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span id="badge-health" class="inline-flex items-center px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-xs border border-emerald-500/20">
+                    2/2 완료
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold font-mono">
+                    215편
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <div class="inline-flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" checked class="sr-only peer site-toggle" data-domain="pure-vitality.org" data-name="퓨어 바이탈리티" onchange="toggleSiteAuto('health', this.checked, '퓨어 바이탈리티')">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                    <span id="status-health" class="text-xs font-bold text-emerald-400 font-mono w-14 text-left">가동중</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <a href="blog-detail.html?domain=pure-vitality.org" class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+                    상세 설정
+                  </a>
+                </td>
+              </tr>
+
+              <!-- 4. 대한민국 지원금 가이드 -->
+              <tr class="hover:bg-slate-800/30 transition-colors" id="row-subsidy">
+                <td class="py-4 px-4 text-center">
+                  <div class="font-bold text-white text-base">대한민국 지원금 가이드</div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">korea-subsidy.kr</div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span id="badge-subsidy" class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold text-xs border border-slate-700">
+                    1/2 완료 (오후 대기)
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold font-mono">
+                    184편
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <div class="inline-flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" checked class="sr-only peer site-toggle" data-domain="korea-subsidy.kr" data-name="대한민국 지원금 가이드" onchange="toggleSiteAuto('subsidy', this.checked, '대한민국 지원금 가이드')">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                    <span id="status-subsidy" class="text-xs font-bold text-emerald-400 font-mono w-14 text-left">가동중</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <a href="blog-detail.html?domain=korea-subsidy.kr" class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+                    상세 설정
+                  </a>
+                </td>
+              </tr>
+
+              <!-- 5. K-뷰티 글로우 -->
+              <tr class="hover:bg-slate-800/30 transition-colors" id="row-beauty">
+                <td class="py-4 px-4 text-center">
+                  <div class="font-bold text-white text-base">K-뷰티 글로우</div>
+                  <div class="text-xs font-mono text-slate-400 mt-0.5">k-beauty-glow.com</div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span id="badge-beauty" class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800/60 text-slate-400 font-semibold text-xs border border-slate-800">
+                    발행 일시중지됨
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-xs font-extrabold font-mono">
+                    110편
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <div class="inline-flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" class="sr-only peer site-toggle" data-domain="k-beauty-glow.com" data-name="K-뷰티 글로우" onchange="toggleSiteAuto('beauty', this.checked, 'K-뷰티 글로우')">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                    <span id="status-beauty" class="text-xs font-bold text-slate-400 font-mono w-14 text-left">일시중지</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <a href="blog-detail.html?domain=k-beauty-glow.com" class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+                    상세 설정
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- B-2. 오늘 24h 무인 발행 라이브 큐 -->
+      <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h2 class="text-base font-bold text-white tracking-tight">오늘 24h 무인 발행 라이브 큐</h2>
+            <span class="text-xs font-mono text-slate-400 font-semibold ml-2">2026.12.21</span>
+          </div>
+          <a href="publish-schedule.html" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+            <span>24시간 전체 스케줄 상세 보기</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3 hover:border-slate-700 transition-colors flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-sky-400 font-bold flex items-center gap-1.5">
+                  <span>⏱️</span> 08:42:18
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold flex items-center gap-1">
+                  <span>✓</span> 배포 완료
+                </span>
+              </div>
+              <div class="font-bold text-white text-base leading-snug">
+                다낭 미케비치 가성비 오션뷰 숙소 BEST 3
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+              <span class="font-mono text-slate-400">dasoni-trip.com</span>
+              <span class="font-semibold text-slate-300">2,840자</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3 hover:border-slate-700 transition-colors flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-sky-400 font-bold flex items-center gap-1.5">
+                  <span>⏱️</span> 09:15:02
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold flex items-center gap-1">
+                  <span>✓</span> 배포 완료
+                </span>
+              </div>
+              <div class="font-bold text-white text-base leading-snug">
+                Bitcoin Spot ETF Net Inflow Surges: Bull Market Ahead?
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+              <span class="font-mono text-slate-400">crypto-alpha.net</span>
+              <span class="font-semibold text-slate-300">1,320 words</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-3 hover:border-amber-500/50 transition-colors flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-amber-400 font-bold flex items-center gap-1.5">
+                  <span>⏳</span> 19:28:44 (예정)
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-extrabold flex items-center gap-1">
+                  <span>⌛</span> 2차 대기중
+                </span>
+              </div>
+              <div class="font-bold text-white text-base leading-snug">
+                나트랑 야시장 먹거리 추천 & 바가지 피하는 꿀팁
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+              <span class="font-mono text-slate-400">dasoni-trip.com</span>
+              <span class="text-amber-400 font-semibold">오후 슬롯 대기</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. 최근 7일 전체 사이트 무인 발행 추이 차트 -->
+      <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <h2 class="text-base font-bold text-white tracking-tight">최근 7일간 전체 사이트 무인 발행 추이</h2>
+            <p class="text-xs text-slate-400 mt-1">구글 스팸 탐지를 회피하는 1일 1~2편 인간형 분산 발행이 안정적으로 유지되고 있습니다.</p>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-extrabold">
+            누적: 최근 7일간 118편 발행
+          </span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-3 items-end h-32 pt-4 px-4 bg-slate-900/60 rounded-xl border border-slate-800/50">
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-600/70 hover:bg-emerald-500 transition-all rounded-t-lg" style="height: 75%"></div>
+            <span class="text-xs font-semibold text-slate-400">월</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-600/70 hover:bg-emerald-500 transition-all rounded-t-lg" style="height: 90%"></div>
+            <span class="text-xs font-semibold text-slate-400">화</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-600/70 hover:bg-emerald-500 transition-all rounded-t-lg" style="height: 85%"></div>
+            <span class="text-xs font-semibold text-slate-400">수</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-500 hover:bg-emerald-400 transition-all rounded-t-lg shadow-sm shadow-emerald-500/20" style="height: 100%"></div>
+            <span class="text-xs font-semibold text-slate-400">목</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-600/70 hover:bg-emerald-500 transition-all rounded-t-lg" style="height: 80%"></div>
+            <span class="text-xs font-semibold text-slate-400">금</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-600/70 hover:bg-emerald-500 transition-all rounded-t-lg" style="height: 95%"></div>
+            <span class="text-xs font-semibold text-slate-400">토</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <div class="w-full max-w-[48px] bg-emerald-400 hover:bg-emerald-300 transition-all rounded-t-lg shadow-md shadow-emerald-500/30" style="height: 80%"></div>
+            <span class="text-xs font-extrabold text-emerald-400 px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">오늘</span>
+          </div>
+        </div>
+
+        <div class="text-right text-xs text-slate-400">
+          ※ 10개 사이트 일일 목표 20편 대비 <span class="text-emerald-400 font-bold">평균 84.2%</span>의 안정적 발행 성공률 유지중
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 스크립트 -->
+  <script>
+    function toggleSiteAuto(key, isChecked, siteName) {
+      const statusEl = document.getElementById(`status-${key}`);
+      const badgeEl = document.getElementById(`badge-${key}`);
+
+      if (isChecked) {
+        statusEl.innerText = '가동중';
+        statusEl.className = 'text-xs font-bold text-emerald-400 font-mono w-14 text-left';
+        badgeEl.className = 'inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold text-xs border border-slate-700';
+        badgeEl.innerText = '1/2 완료 (오후 대기)';
+      } else {
+        statusEl.innerText = '일시중지';
+        statusEl.className = 'text-xs font-bold text-slate-400 font-mono w-14 text-left';
+        badgeEl.className = 'inline-flex items-center px-3 py-1 rounded-lg bg-slate-800/60 text-slate-400 font-semibold text-xs border border-slate-800';
+        badgeEl.innerText = '발행 일시중지됨';
+      }
+    }
+
+    function toggleMasterAutomation(isOn) {
+      const dot = document.getElementById('master-indicator-dot');
+      const statusText = document.getElementById('master-status-text');
+      const sidebarDot = document.getElementById('sidebar-worker-dot');
+      const sidebarStatus = document.getElementById('sidebar-worker-status');
+
+      if (isOn) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        statusText.innerText = 'ON (정상 가동)';
+        statusText.className = 'text-xs font-extrabold text-emerald-400 font-mono mr-1';
+        
+        sidebarDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        sidebarStatus.innerText = '24h 가동중';
+        sidebarStatus.className = 'text-xs font-bold text-emerald-400';
+
+        alert('⚡ [시스템 가동 재개]\n10개 사이트의 무인 분산 발행 크론이 정상 활성화되었습니다.');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        statusText.innerText = 'OFF (긴급 정지)';
+        statusText.className = 'text-xs font-extrabold text-rose-400 font-mono mr-1';
+
+        sidebarDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        sidebarStatus.innerText = '가동 정지됨';
+        sidebarStatus.className = 'text-xs font-bold text-rose-400';
+
+        alert('🛑 [긴급 킬 스위치 작동]\n전체 사이트의 자동 글감 수집 및 포스팅 배포가 즉시 동결(일시 정지)되었습니다.');
+      }
+    }
+
+    function runEntirePipelineNow() {
+      const activeToggles = Array.from(document.querySelectorAll('.site-toggle')).filter(t => t.checked);
+      const activeCount = activeToggles.length;
+      const skippedCount = document.querySelectorAll('.site-toggle').length - activeCount;
+
+      if (activeCount === 0) {
+        alert('⚠️ 현재 자동 발행이 활성화(ON)된 사이트가 없습니다.\n목록에서 가동할 사이트의 스위치를 먼저 켜주세요.');
+        return;
+      }
+
+      const isConfirmed = confirm(
+        `⚡ [마스터 원클릭 파이프라인 트리거]\n\n` +
+        `현재 활성화된 [${activeCount}개 사이트]를 대상으로 즉시 발행 공정을 가동하시겠습니까?\n` +
+        `(※ 일시중지 상태인 ${skippedCount}개 사이트는 안전하게 스킵됩니다)\n\n` +
+        `1. 대상 사이트 금일 미발행 슬롯 글감 장전 확인\n` +
+        `2. 사이트별 독립 청사진(2,500자+ / H2 4개 / 표 1개 / WebP) 본문 작성\n` +
+        `3. 품질 규격 자동 검수 통과 확인\n` +
+        `4. Cloudflare Pages 엣지 네트워크 배포 및 Google Indexing 핑 전송`
+      );
+
+      if (isConfirmed) {
+        alert(`🚀 [파이프라인 일괄 가동 시작]\n활성화된 ${activeCount}개 사이트의 무인 생성 엔진이 즉시 구동됩니다.\n수 분 내로 라이브 큐 및 누적 발행 편수에 자동 반영됩니다.`);
+      }
+    }
+  </script>
+</body>
+</html>

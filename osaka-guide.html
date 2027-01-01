@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리 — 다소니트립</title>
+  <meta name="description" content="오사카 3박 4일을 난바·신사이바시, 오사카성·우메다, 교토 당일치기, 귀국 쇼핑까지 네 권역으로 나눠 이동 시간과 요금을 공식 안내 기준으로 정리한 동선 가이드.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 프리미엄 서체 SUIT -->
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/suit@2.2.0/fonts/web/suit.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['SUIT', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'SUIT', sans-serif;
+      letter-spacing: -0.025em;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 피클 AI 본문 전용 타이포그래피 */
+    .article-body h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #e2e8f0;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+    }
+    .article-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 2.25rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .article-body p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #334155;
+      margin-bottom: 1.4rem;
+      word-break: keep-all;
+    }
+    .article-body ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #334155;
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+    .article-body strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* 피클 비교표 자동 스타일링 */
+    .article-body table {
+      width: 100%;
+      text-align: left;
+      font-size: 0.875rem;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      display: block;
+      overflow-x: auto;
+    }
+    .article-body th {
+      background-color: #f8fafc;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: #334155;
+      border-bottom: 2px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .article-body td {
+      padding: 0.85rem 1rem;
+      color: #475569;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .article-body tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* 피클 꿀팁 박스 자동 연동 */
+    .article-body .tip-box {
+      margin: 1.75rem 0;
+      padding: 1.25rem;
+      background-color: #f1f5f9;
+      border-left: 4px solid #10b981;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-size: 0.925rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    /* 모바일 드로어 트랜지션 */
+    .drawer-transition {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- ========================================== -->
+  <!-- 1. 상단 글로벌 헤더 -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center flex-shrink-0">
+        <span class="text-2xl sm:text-3xl font-black text-brand-600 tracking-tight">DASONI</span>
+      </a>
+      <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm mx-4">
+        <div class="relative w-full">
+          <input type="text" placeholder="어디로 떠나세요? (예: 다낭, 오사카)"
+                 class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700">
+          <a href="index.html" class="hover:text-brand-600 transition-colors">여행지</a>
+          <a href="index.html" class="hover:text-brand-600 transition-colors">여행코스</a>
+          <a href="index.html" class="hover:text-brand-600 transition-colors">여행의 발견</a>
+          <a href="index.html" class="hover:text-brand-600 transition-colors">여행 가이드</a>
+        </nav>
+        <button onclick="toggleMobileSearch()" aria-label="검색창 열기" class="p-2.5 text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-xl transition-colors md:hidden">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="openDrawer()" aria-label="메뉴 열기" class="p-2.5 text-slate-800 hover:text-brand-600 hover:bg-slate-100 rounded-xl transition-colors md:hidden flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-search-bar" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+      <div class="relative w-full">
+        <input type="text" placeholder="어디로 떠나세요? (도시명 검색)" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 2. 모바일 슬라이드 드로어 메뉴 -->
+  <!-- ========================================== -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="drawer-menu" class="fixed top-0 right-0 bottom-0 z-50 w-[82%] max-w-sm bg-white shadow-2xl translate-x-full drawer-transition flex flex-col">
+    <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
+      <span class="text-xl font-black text-brand-600 tracking-tight">DASONI</span>
+      <button onclick="closeDrawer()" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto py-5 px-5 space-y-6">
+      <div>
+        <p class="text-xs font-bold text-slate-400 tracking-wider mb-3 uppercase">MENU NAVIGATION</p>
+        <div class="space-y-1 font-semibold text-slate-700 text-base">
+          <a href="index.html" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors"><span>여행지</span><span class="text-xs font-normal text-slate-400">도시별 탐색</span></a>
+          <a href="index.html" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors"><span>여행코스</span><span class="text-xs font-normal text-slate-400">일정 & 동선</span></a>
+          <a href="index.html" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors"><span>여행의 발견</span><span class="text-xs font-normal text-slate-400">숨은 명소·로컬 팁</span></a>
+          <a href="index.html" class="flex items-center justify-between px-3 py-3 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-colors"><span>여행 가이드</span><span class="text-xs font-normal text-slate-400">준비물·교통·환전</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- 3. 메인 콘텐츠 (피클 데이터 100% 매핑 주입) -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-[860px] mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- 브레드크럼 -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-4 font-medium">
+      <a href="index.html" class="hover:text-brand-600 transition-colors">홈</a>
+      <span>/</span>
+      <a href="index.html" class="hover:text-brand-600 transition-colors">여행지</a>
+      <span>/</span>
+      <span class="text-slate-600 font-semibold">일본 오사카</span>
+    </nav>
+
+    <!-- 글 헤더 섹션 -->
+    <header class="mb-6 sm:mb-8">
+      <h1 class="text-2xl sm:text-3xl md:text-[2.25rem] font-black text-slate-900 leading-tight tracking-tight mb-4">
+        오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리
+      </h1>
+
+      <div class="flex items-center justify-between py-3 border-y border-slate-200 text-xs sm:text-sm text-slate-400 font-medium">
+        <span>발행일: 2027년 1월 1일</span>
+        <div class="flex items-center gap-1 text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>읽는 시간 4분</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 대표 고화질 커버 이미지 -->
+    <div class="relative aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden mb-8 shadow-sm bg-slate-100">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg" 
+           alt="오사카 도톤보리 야경" 
+           class="w-full h-full object-cover">
+    </div>
+
+    <!-- 핵심 3줄 팩트 요약 박스 (피클 summary 배열 자동 주입) -->
+    <section class="bg-brand-50/60 border border-brand-200 rounded-2xl p-5 sm:p-6 mb-10 shadow-sm">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+        <span class="text-sm sm:text-base font-bold text-brand-900 tracking-tight">이 글의 핵심 3줄 팩트 요약</span>
+      </div>
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium list-none p-0 m-0">
+        <li class="flex items-start gap-2">
+          <span class="text-brand-600 font-bold">1.</span>
+          <span>1일차 난바·도톤보리 → 2일차 오사카성·우메다 → 3일차 교토 당일치기 → 4일차 귀국 쇼핑, 네 권역으로 끊어 움직이는 3박 4일 동선</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-brand-600 font-bold">2.</span>
+          <span>오사카 주유패스는 1일권 3,500엔·2일권 5,000엔이며, 교토 방면은 일부만 적용돼 오사카성·스카이빌딩을 넣는 하루에 1일권이 유리</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-brand-600 font-bold">3.</span>
+          <span>2026년 11월 1일부터 일본 면세는 출국 시 세관 확인 후 환급 방식 — 수하물 체크인 전에 세관 절차를 마쳐야 한다</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 피클 원고 본체 (피클 content 필드 100% 자동 렌더링) -->
+    <!-- ========================================== -->
+    <article class="article-body">
+      <h2>오사카 3박 4일, 네 권역으로 끊어서 움직인다</h2>
+      <p>오사카 3박 4일 일정에서 시간을 잡아먹는 건 볼거리 수가 아니라 <strong>권역을 오가는 이동</strong>이다. 난바·신사이바시, 오사카성·우메다, 교토, 그리고 귀국일 공항 이동까지 — 오사카 시내는 권역별로 묶어 하루씩 배치하면 같은 길을 두 번 지나지 않는다.</p>
+      <p>아래 일정은 2026~2027년 공식 안내(Osaka Metro, 오사카 주유패스, 오사카성 천수각, 우메다 스카이빌딩, 난카이 전철, JR서일본·한큐·게이한, 교토시 교통국, 일본 세관)에서 확인한 위치·요금·운영 시간을 기준으로 짠 팩트 가이드다.</p>
+
+      <h2>01. 한눈에 보는 3박 4일 일정표</h2>
+      <table>
+      <thead>
+      <tr><th>일자</th><th>주요 권역</th><th>핵심 스팟</th><th>권장 이동 수단 · 소요 시간</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>1일차</td><td>난바 · 신사이바시 · 도톤보리</td><td>숙소 체크인 → 신사이바시 상점가 → 도톤보리 운하 야경</td><td>간사이공항 → 난카이 난바: 공항급행 970엔·약 45분 / 특급 라피트 최단 34분. 시내는 도보 이동</td></tr>
+      <tr><td>2일차</td><td>오사카성 · 우메다</td><td>오사카성 천수각 → 우메다 스카이빌딩 공중정원 전망대</td><td>Osaka Metro 다니마치선·미도스지선(2~3구간 240~290엔대). 다니마치 4초메역에서 천수각까지 도보 약 15~18분</td></tr>
+      <tr><td>3일차</td><td>교토 (당일치기)</td><td>니시키 시장 → 가와라마치 → 기온 → 기요미즈데라</td><td>한큐 특급 우메다 → 교토가와라마치 410엔·약 43분, 또는 게이한 특급 요도야바시 → 기온시조 490엔·약 50분</td></tr>
+      <tr><td>4일차</td><td>난바 · 신사이바시 (쇼핑) → 간사이공항</td><td>면세 쇼핑 → 세관 확인(환급) → 출국</td><td>난바 → 간사이공항 공항급행 970엔·약 45분. 수하물 체크인 전에 세관 절차</td></tr>
+      </tbody>
+      </table>
+
+      <h2>02. 1일차 — 난바 · 신사이바시 · 도톤보리</h2>
+      <h3>공항에서 난바까지: 공항급행 vs 라피트</h3>
+      <ul>
+      <li><strong>난카이 공항급행</strong>: 간사이공항역에서 난카이 난바역까지 환승 없이 직결. 성인 970엔, 약 45분. 특급권 없이 승차권이나 교통계 IC 카드로 탄다.</li>
+      <li><strong>특급 라피트(Rapi:t)</strong>: 같은 구간을 최단 약 34분에 잇는 전 좌석 지정석 열차. 운임 970엔에 특급요금이 붙는다. 레귤러시트 창구 기준 1,670엔, 온라인 티켓리스 특급권(550엔)을 따로 사면 1,520엔, 난카이 공식 디지털 티켓은 1,410엔이다.</li>
+      <li><strong>리무진버스(OCAT)</strong>: 약 50분, 편도 1,400엔. 도로 정체에 따라 더 걸릴 수 있다.</li>
+      </ul>
+      <p>제2터미널(T2)에 도착하면 철도역이 없다. 무료 셔틀버스로 약 7~9분 이동해야 간사이공항역이 나온다.</p>
+
+      <h3>난바 vs 우메다: 숙소 권역 비교</h3>
+      <table>
+      <thead>
+      <tr><th>비교 항목</th><th>난바 권역</th><th>우메다 권역</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>공항 접근</td><td>난카이 공항급행·라피트가 난바역 직결 — 환승 없음</td><td>공항 직행 열차가 없어 리무진버스를 타거나 난바에서 지하철로 환승</td></tr>
+      <tr><td>교토 당일치기</td><td>미도스지선으로 우메다(한큐)나 요도야바시(게이한)까지 한 번 이동한 뒤 환승</td><td>JR 오사카역(신쾌속 580엔), 한큐 오사카우메다역(410엔)이 도보권</td></tr>
+      <tr><td>저녁 · 쇼핑</td><td>도톤보리·신사이바시·구로몬 시장이 도보권, 밤늦게까지 상권이 이어진다</td><td>백화점·대형 상업시설이 모여 있고 스카이빌딩 야경까지 접근이 짧다</td></tr>
+      </tbody>
+      </table>
+      <p>교토 당일치기와 귀국일 공항 이동까지 함께 계산하면 <strong>난바 숙소</strong>가 환승이 가장 적다. 우메다는 우메다 스카이빌딩 야경을 일정에 넣거나 교토로 일찍 출발하는 날에 유리하다.</p>
+
+      <h3>도톤보리와 신사이바시 걷는 순서</h3>
+      <p>난바역 → 신사이바시 상점가 → 도톤보리 운하(에비스교) 순으로 도보로 이어진다. 신사이바시는 오전 11시 전후로 문을 여는 점포가 늘고, 도톤보리는 해가 진 뒤 간판 조명이 켜질 때 가장 밝다. 도톤보리 운하는 저녁 시간대에 인파가 몰리므로, 운하 사진은 해 지기 직전에 먼저 찍고 식사는 골목 안쪽으로 들어가면 덜 기다린다.</p>
+
+      <h2>03. 2일차 — 오사카성과 우메다</h2>
+      <h3>오사카성 천수각</h3>
+      <ul>
+      <li><strong>운영 시간</strong>: 9:00~18:00, 입장 마감 17:30(2025년 4월 1일부터 변경). 휴관일은 12월 28일~1월 1일. 입장 예약과 시간 지정은 받지 않는다.</li>
+      <li><strong>요금</strong>: 성인 1,200엔, 대학생·고등학생 600엔(학생증 필요, 해외 학생은 ISIC), 중학생 이하 무료(나이 증빙 필요). 오사카 주유패스로 무료 입장.</li>
+      <li><strong>가는 길</strong>: Osaka Metro 다니마치 4초메역(다니마치선 1-B 출구, 주오선 9번 출구)에서 도보 약 15~18분. 모리노미야역, 오사카비즈니스파크역에서도 도보 15~20분 거리다. 지하철 출구에서 성문까지 완만한 오르막이 있다.</li>
+      <li><strong>공원</strong>: 천수각 밖 오사카성 공원은 무료이고 출입문이나 폐장 시간 제한이 없다. 박물관이 닫은 뒤에도 성벽과 야간 조명을 본 뒤 돌아올 수 있다.</li>
+      </ul>
+
+      <h3>우메다 스카이빌딩 공중정원 전망대</h3>
+      <ul>
+      <li><strong>운영 시간</strong>: 9:30~22:30, 최종 입장 22:00, 연중무휴(시설 점검일 제외).</li>
+      <li><strong>요금</strong>: 성인 2,000엔, 4세~초등학생 500엔. 오사카 주유패스 소지 시 15:00까지 무료, 15:00 이후에는 10% 할인.</li>
+      <li><strong>가는 길</strong>: JR 오사카역에서 도보 약 7분, 한큐·Osaka Metro 우메다역에서 도보 약 9분. 전망대 전용 입구는 빌딩 안이 아니라 지상에 따로 있어 표지판을 따라가야 한다.</li>
+      </ul>
+      <p>2일차는 <strong>오전 오사카성(개관 직후가 상대적으로 한산) → 오후 우메다 → 15시 전 스카이빌딩 입장</strong> 순서가 깔끔하다. 오사카성 천수각(1,200엔)과 스카이빌딩(2,000엔)을 같은 날 모두 넣으면 입장료만 3,200엔이라, 오사카 주유패스 1일권(3,500엔)에 지하철 운임까지 더하면 본전을 넘긴다.</p>
+
+      <h2>04. 3일차 — 교토 당일치기</h2>
+      <p>오사카에서 교토는 환승 없는 열차로 30~50분이면 닿는다. JR·한큐·게이한 세 회사가 각각 다른 역에 내려주므로, 교토에서 어디를 먼저 볼지가 노선을 정한다.</p>
+      <table>
+      <thead>
+      <tr><th>노선</th><th>오사카 출발 → 교토 도착</th><th>편도 요금 · 소요 시간</th><th>유리한 목적지</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>JR 신쾌속</td><td>오사카역 → 교토역</td><td>580엔 · 약 29분</td><td>교토역 주변, 후시미이나리(JR 나라선 환승), 아라시야마(JR 사가노선 환승)</td></tr>
+      <tr><td>한큐 특급</td><td>오사카우메다역 → 교토가와라마치역</td><td>410엔 · 약 43분</td><td>니시키 시장, 가와라마치, 아라시야마(가쓰라역 환승)</td></tr>
+      <tr><td>게이한 특급</td><td>요도야바시역 → 기온시조역</td><td>490엔 · 약 50분</td><td>기온, 야사카 신사, 기요미즈데라(기요미즈고조역 환승 후 도보 약 20분)</td></tr>
+      </tbody>
+      </table>
+      <p>세 노선 모두 특급 열차라도 추가 요금이 없다(한큐 PRiVACE, 게이한 프리미엄카 같은 유료 지정석 제외). 교통계 IC 카드로 그대로 탈 수 있다.</p>
+      <h3>한큐 기준 표준 코스</h3>
+      <ul>
+      <li>오사카우메다역 → 한큐 특급으로 교토가와라마치역(약 43분) → <strong>니시키 시장</strong> 도보 → <strong>가와라마치</strong> → <strong>기온</strong> 도보 → <strong>기요미즈데라</strong></li>
+      <li>귀가는 게이한 기온시조역(또는 기요미즈고조역) → 요도야바시역. 게이한 특급은 기요미즈고조역을 통과하므로 준급·보통 열차로 갈아타야 한다.</li>
+      <li>교토 시내에서는 지하철·버스 1일권(성인 1,100엔·어린이 550엔, 사용 당일 막차까지)이나 ICOCA를 쓴다. 시내버스 균일구간은 편도 230엔, 지하철은 220~360엔 선이다.</li>
+      </ul>
+
+      <h2>05. 4일차 — 귀국일 쇼핑과 면세 환급</h2>
+      <p>2026년 11월 1일부터 일본의 외국인 면세 제도가 <strong>환급 방식(Refund Method)</strong>으로 바뀌었다. 물건값을 세금 포함 가격으로 내고, 출국할 때 세관 확인을 거쳐 소비세 상당액을 돌려받는다.</p>
+      <ul>
+      <li><strong>구매 기준</strong>: 같은 점포·같은 날 합계 5,000엔(세전) 이상. 금·백금 지금과 이미 면세인 물품은 제외.</li>
+      <li><strong>세관 확인</strong>: 구매일부터 90일 이내에 출국하는 공항·항만에서 여권을 제시해 확인받는다. 매매 영수증 단위로 확인하므로, 같은 영수증의 물건이 하나라도 없으면 그 영수증 전체가 환급 대상에서 빠진다.</li>
+      <li><strong>순서</strong>: 수하물을 체크인하기 전에 면세 확인을 마쳐야 한다. 짐을 부친 뒤에는 꺼낼 수 없다.</li>
+      <li><strong>공항 절차</strong>: 간사이공항 등에는 세관 확인 단말기가 있고, 출국장(보안검색대 전) 전용 Wi-Fi에 연결한 Visit Japan Web으로도 온라인 확인이 된다. 결과가 초록이면 절차 완료, 빨강이면 세관 검사대로 가야 한다.</li>
+      <li><strong>소모품</strong>: 특수 포장 의무는 없어졌지만, 일본 안에서 먹거나 써 버린 물건은 확인되지 않아 환급받을 수 없다.</li>
+      </ul>
+      <p>난바에서 공항까지는 공항급행(970엔·약 45분)이 가장 간단하고, 라피트는 최단 34분이다. 면세 확인은 체크인 전에 하므로 귀국일 공항 도착 시간은 평소보다 30분 이상 일찍 잡는 게 안전하다.</p>
+
+      <h2>06. 교통패스, 이 3박 4일에는 이렇게 고른다</h2>
+      <ul>
+      <li><strong>오사카 주유패스</strong>: 1일권 3,500엔, 2일권 5,000엔(연속 2일). 2026년 3월 25일~2027년 3월 31일 판매하며 스마트폰 QR 디지털 티켓(Surutto QRtto 회원 가입 필요)이다. Osaka Metro 전선, 오사카 시티버스, 한큐·한신·게이한·긴테쓰·난카이 일부 구간과 약 40개 시설 입장이 포함된다. 오사카성 천수각과 우메다 스카이빌딩(15시까지)이 모두 대상이다. 하루는 3:00~다음 날 2:59 기준이며, 사용 개시 시각부터 24·48시간이 아니다.</li>
+      <li><strong>엔조이 에코 카드</strong>: Osaka Metro와 오사카 시티버스 1일 무제한. 평일 820엔, 토·일·공휴일 620엔(어린이 310엔). 유메시마역과 한큐·긴테쓰 등 사철은 제외이다. 지하철만 3~4번 타는 날에는 낱장 운임(1구간 190엔~5구간 390엔)이 더 저렴할 수 있다.</li>
+      <li><strong>ICOCA 등 교통계 IC 카드</strong>: 오사카 지하철, JR, 한큐, 게이한, 교토 지하철·버스까지 대부분 그대로 탄다. 패스 없이도 이동에 큰 불편이 없다.</li>
+      </ul>
+
+      <div class="tip-box"><strong>[💡 다소니 꿀팁]</strong> 주유패스 2일권(5,000엔)은 연속된 이틀만 쓸 수 있고, 교토 방면 한큐·게이한은 오사카 시내 일부 역까지만 적용된다. 3박 4일이라면 교토 가는 3일차를 빼고, 오사카성과 스카이빌딩을 모두 넣는 2일차 하루만 1일권(3,500엔)으로 쓰는 편이 계산이 깔끔하다.</div>
+
+      <div class="tip-box"><strong>[💡 다소니 꿀팁]</strong> 교토 시내버스 전용 1일권(700엔)은 2023년 9월 발매 종료, 2024년 3월 31일 이용 종료로 지금은 살 수 없다. 버스를 많이 탈 날은 지하철·버스 1일권(1,100엔)을, 그렇지 않으면 ICOCA로 낱장 결제하는 편이 낫다.</div>
+
+      <div class="tip-box"><strong>[💡 다소니 꿀팁]</strong> 2026년 11월 1일부터 면세는 '세금 포함 구매 → 출국 시 세관 확인 → 환급' 방식이다. 간사이공항에서는 수하물 체크인 전에 세관 확인(단말기 또는 Visit Japan Web)을 마쳐야 하므로, 귀국일에는 공항에 일찍 도착해 두는 게 안전하다.</div>
+
+      <!-- 구글 지도 다이렉트 길찾기 카드 (피클 map_query 자동 연동) -->
+      <div class="my-8 p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">오사카 도톤보리 중심부 좌표 및 길찾기</h4>
+            <p class="text-xs text-slate-500">Google Maps 공식 경로 및 실시간 대중교통 동선</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Dotonbori+Osaka+Japan" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap">
+          구글 지도에서 위치 보기 ↗
+        </a>
+      </div>
+
+    </article>
+
+    <!-- ========================================== -->
+    <!-- 5. 최하단 제휴마케팅 최저가 CTA 배너 박스 -->
+    <!-- ========================================== -->
+    <section class="my-10 p-6 bg-slate-900 rounded-2xl text-white shadow-md border border-slate-800">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10px] font-bold text-brand-400 tracking-wider uppercase">VERIFIED PARTNER RATE</span>
+        <span class="text-[10px] bg-brand-500/20 text-brand-300 border border-brand-500/30 px-2 py-0.5 rounded-full font-bold">실시간 최저가</span>
+      </div>
+      
+      <h3 class="text-base sm:text-lg font-bold text-white mb-2">
+        오사카 난바 & 우메다 인기 숙소 시크릿 특가
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        아고다 공식 파트너 프로모션 코드가 자동 적용되어 최대 12% 추가 할인을 받을 수 있습니다. 실시간 잔여 객실을 확인해 보세요.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="https://www.agoda.com" target="_blank" rel="sponsored nofollow"
+           class="py-3 px-4 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs sm:text-sm font-bold text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+          <span>아고다에서 오사카 최저가 숙소 조회</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://www.klook.com" target="_blank" rel="sponsored nofollow"
+           class="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs sm:text-sm font-bold text-center transition-colors flex items-center justify-center gap-1.5 border border-slate-700">
+          <span>라피트 특급열차 & 주유패스 할인 예약</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-800 text-center sm:text-left">
+        ※ 본 포스팅은 제휴마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, 예약자에게 추가 비용은 발생하지 않습니다.
+      </p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. 최하단 실시간 인기 가이드 TOP 3 -->
+    <!-- ========================================== -->
+    <section class="pt-8 border-t border-slate-200">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">실시간 인기 가이드</h3>
+        </div>
+        <span class="text-[11px] font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">TOP 가이드</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <a href="post-template.html" class="p-3.5 bg-white border border-slate-200 rounded-2xl hover:border-brand-500 hover:shadow-sm transition-all flex items-center gap-3.5 group">
+          <span class="w-6 h-6 rounded-lg bg-brand-500 text-white text-xs font-black flex items-center justify-center flex-shrink-0">1</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
+              다낭 미케비치 가성비 오션뷰 숙소 BEST 3 위치 및 스펙
+            </p>
+            <span class="text-[11px] text-slate-400 font-medium mt-1 block">읽는 시간 3분</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=120&q=80" 
+               alt="1위 썸네일" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+        </a>
+
+        <a href="#" class="p-3.5 bg-white border border-slate-200 rounded-2xl hover:border-brand-500 hover:shadow-sm transition-all flex items-center gap-3.5 group">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">2</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
+              도쿄 나리타 공항에서 신주쿠역 가는 3가지 방법 총정리
+            </p>
+            <span class="text-[11px] text-slate-400 font-medium mt-1 block">읽는 시간 3분</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=120&q=80" 
+               alt="2위 썸네일" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+        </a>
+
+        <a href="#" class="p-3.5 bg-white border border-slate-200 rounded-2xl hover:border-brand-500 hover:shadow-sm transition-all flex items-center gap-3.5 group">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">3</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
+              후쿠오카 하카타역 모츠나베 맛집 웨이팅 현황 및 예약 링크
+            </p>
+            <span class="text-[11px] text-slate-400 font-medium mt-1 block">읽는 시간 3분</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=120&q=80" 
+               alt="3위 썸네일" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 7. 글로벌 푸터 -->
+  <!-- ========================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 text-center text-xs text-slate-400 space-y-2">
+      <p class="font-bold text-slate-600">DASONI — Editorial DataLab</p>
+      <p>본 사이트의 모든 여행 가이드는 공시 데이터 및 지도 기반 경로 검증을 거쳐 발행됩니다.</p>
+      <p class="pt-2">© 2027 Dasoni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 8. 인터랙션 자바스크립트 -->
+  <!-- ========================================== -->
+  <script>
+    function openDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('drawer-menu');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      drawer.classList.remove('translate-x-full');
+      drawer.classList.add('translate-x-0');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('drawer-menu');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      drawer.classList.remove('translate-x-0');
+      drawer.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+    function toggleMobileSearch() {
+      const searchBar = document.getElementById('mobile-search-bar');
+      searchBar.classList.toggle('hidden');
+    }
+  </script>
+
+</body>
+</html>

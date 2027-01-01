@@ -50,7 +50,7 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
-  // 4. 메인과 100% 동일한 공식 12그리드 단일 조립
+  // 4. 메인(3번 화면)과 100% 동일한 헤더와 12그리드 단일 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -88,15 +88,6 @@ export async function onRequestGet(context) {
       font-family: 'SUIT', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
       letter-spacing: -0.025em;
     }
-    .nav-item {
-      padding: 0.5rem 0.85rem;
-      border-radius: 0.75rem;
-      transition: all 0.2s ease;
-    }
-    .nav-item:hover {
-      background-color: #f1f5f9;
-      color: #059669 !important;
-    }
     .article-wrap p {
       margin-bottom: 1.25rem;
       line-height: 1.85;
@@ -124,39 +115,50 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 모바일 최적화 공식 글로벌 헤더 ================= -->
+  <!-- ================= 01. 메인 3번 화면과 100% 일치시킨 공식 글로벌 헤더 ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- 로고 -->
       <a href="/" class="flex items-center flex-shrink-0 group">
         <span class="text-2xl sm:text-[1.75rem] font-black tracking-tighter text-slate-900 group-hover:text-brand-600 transition-colors">
           DASONI
         </span>
       </a>
 
-      <!-- PC 데스크톱 메뉴 -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-extrabold text-slate-700">
-        <a href="/" class="nav-item">전체</a>
-        <a href="/" class="nav-item">여행지</a>
-        <a href="/" class="nav-item">여행코스</a>
-        <a href="/" class="nav-item">여행의 발견</a>
-        <a href="/" class="nav-item">여행 가이드</a>
-      </nav>
-
-      <!-- PC용 메인 홈 바로가기 버튼 -->
-      <div class="hidden sm:block">
-        <a href="/" class="text-xs sm:text-sm font-extrabold text-emerald-600 hover:text-emerald-700 bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200 transition-colors">
-          ← 메인 홈으로 가기
-        </a>
+      <!-- 중앙 검색창 (메인 화면 검색창과 100% 동일) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <form action="/" method="GET" class="relative w-full">
+          <input 
+            type="text" 
+            name="search"
+            placeholder="어디로 떠나세요? (예: 다낭, 오사카, 도쿄)" 
+            class="w-full pl-10 pr-4 py-2 bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-xs sm:text-sm rounded-full border border-transparent focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition-all placeholder:text-slate-400 font-medium"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </form>
       </div>
 
-      <!-- 모바일 전용: 시원한 삼선(햄버거) 버튼 -->
-      <div class="flex sm:hidden items-center">
+      <!-- 우측 카테고리 알약 탭 (메인 3번 화면과 100% 동일 디자인) -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+        <a href="/" class="px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 transition-colors">전체</a>
+        <a href="/#category=여행지" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행지</a>
+        <a href="/#category=여행코스" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행코스</a>
+        <a href="/#category=여행의 발견" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행의 발견</a>
+        <a href="/#category=여행 가이드" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행 가이드</a>
+      </nav>
+
+      <!-- 모바일 전용: 삼선 햄버거 버튼 -->
+      <div class="flex lg:hidden items-center">
         <button type="button" onclick="openDetailDrawer()" class="p-2 -mr-1 rounded-xl text-slate-700 hover:text-emerald-600 hover:bg-slate-100 transition-colors focus:outline-none" aria-label="메뉴 열기">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
       </div>
+
     </div>
   </header>
 
@@ -174,10 +176,10 @@ export async function onRequestGet(context) {
       </div>
       <nav class="flex flex-col gap-2 mt-6">
         <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">전체 가이드</a>
-        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행지</a>
-        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행코스</a>
-        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행의 발견</a>
-        <a href="/" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행 가이드</a>
+        <a href="/#category=여행지" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행지</a>
+        <a href="/#category=여행코스" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행코스</a>
+        <a href="/#category=여행의 발견" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행의 발견</a>
+        <a href="/#category=여행 가이드" class="px-4 py-3 rounded-xl font-bold text-slate-800 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">여행 가이드</a>
       </nav>
     </div>
     <div class="pt-6 border-t border-slate-100">

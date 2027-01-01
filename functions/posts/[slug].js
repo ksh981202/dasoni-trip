@@ -21,15 +21,24 @@ export async function onRequestGet(context) {
   let titleMatch = rawData.match(/<title>(.*?)<\/title>/i);
   let pageTitle = titleMatch ? titleMatch[1].replace(" — 다소니트립", "") : "다소니트립 여행 가이드";
 
-  // 본문 추출: 옛날 헤더/푸터뿐만 아니라 본문 내부에 침범한 찌꺼기 사이드바(<aside>)를 완벽히 도려냄
-  let cleanBody = rawData;
-  cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
-  cleanBody = cleanBody.replace(/<header[\s\S]*?<\/header>/gi, "");
-  cleanBody = cleanBody.replace(/<aside[\s\S]*?<\/aside>/gi, ""); // 핵심: 본문 내부 중복 사이드바 완전 삭제
-  cleanBody = cleanBody.replace(/<footer[\s\S]*?<\/footer>/gi, "");
-  cleanBody = cleanBody.replace(/<\/body>[\s\S]*?<\/html>/i, "");
-  cleanBody = cleanBody.replace(/<div class="footer[\s\S]*?<\/div>/gi, "");
-  cleanBody = cleanBody.replace(/DASONI\s*—\s*Editorial DataLab[\s\S]*?rights reserved\./gi, "");
+  // [핵심 해결] 외부 <main>, 2단 grid, 내부 <aside>는 버리고, 순수 본문(<article> 내부)만 안전하게 추출
+  let cleanBody = "";
+  const articleMatch = rawData.match(/<article[\s\S]*?>([\s\S]*?)<\/article>/i);
+  
+  if (articleMatch) {
+    cleanBody = articleMatch[1];
+  } else {
+    // 혹시 article 태그가 없을 경우를 대비한 폴백 처리
+    cleanBody = rawData
+      .replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "")
+      .replace(/<header[\s\S]*?<\/header>/gi, "")
+      .replace(/<aside[\s\S]*?<\/aside>/gi, "")
+      .replace(/<footer[\s\S]*?<\/footer>/gi, "")
+      .replace(/<\/body>[\s\S]*?<\/html>/i, "");
+  }
+
+  // 본문 내부에 혹시 남아있을 수 있는 찌꺼기 aside 태그 완전 박멸
+  cleanBody = cleanBody.replace(/<aside[\s\S]*?<\/aside>/gi, "");
 
   // 메인 홈페이지와 100% 동일한 공식 헤더 + 우측 추천 여행 사이드바 + 공식 다크 푸터 완벽 조립
   const finalHtml = `<!DOCTYPE html>
@@ -111,12 +120,12 @@ export async function onRequestGet(context) {
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       
-      <!-- [좌측 8열]: 깨끗한 글 본문 단독 노출 -->
+      <!-- [좌측 8열]: 순수 본문 단독 노출 (내부 사이드바 완벽 제거됨) -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm leading-relaxed">
         ${cleanBody}
       </article>
 
-      <!-- [우측 4열]: 고정 사이드바 (단 1개만 sticky 유지) -->
+      <!-- [우측 4열]: 고정 사이드바 (추천 여행 + 제휴 배너 단 1개만 노출) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
         
         <!-- 지금 떠나기 좋은 추천 여행 -->

@@ -72,10 +72,8 @@
         </div>
       </div>
 
-      <!-- 우측 네비게이션: 4대 메뉴 (PC) / 검색+삼선바 (모바일) -->
+      <!-- 우측 네비게이션: 4대 메뉴 -->
       <div class="flex items-center gap-1 sm:gap-2">
-        
-        <!-- PC 전용 메뉴 -->
         <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700">
           <a href="index.html" class="hover:text-brand-600 transition-colors">여행지</a>
           <a href="index.html" class="hover:text-brand-600 transition-colors">여행코스</a>
@@ -179,7 +177,7 @@
 
 
   <!-- ========================================== -->
-  <!-- 3. 메인 콘텐츠 (좌우 1:1 칼수평 자동 동기화) -->
+  <!-- 3. 메인 콘텐츠 -->
   <!-- ========================================== -->
   <main class="flex-1 max-w-[1240px] mx-auto w-full px-4 sm:px-6 py-4 sm:py-6">
 
@@ -202,12 +200,12 @@
 
 
     <!-- ========================================== -->
-    <!-- 4. PC 좌우 2단 그리드 (Flex Height 칼수평 보정) -->
+    <!-- 4. PC 좌우 2단 그리드 (더미 카드 삭제 후 클린 정렬) -->
     <!-- ========================================== -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
       <!-- ==================================== -->
-      <!-- [좌측 8열] 메인 여행 가이드 피드 -->
+      <!-- [좌측 8열] 메인 여행 가이드 피드 (실제 콘텐츠 2편 엄선) -->
       <!-- ==================================== -->
       <section class="lg:col-span-8 flex flex-col justify-between space-y-5">
         
@@ -217,7 +215,7 @@
           <span class="text-xs font-medium text-slate-400">최신 업데이트 순</span>
         </div>
 
-        <!-- 아티클 1 (post-template.html 상세글 연결 완료) -->
+        <!-- 아티클 1: 다낭 오션뷰 숙소 BEST 3 -->
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col sm:flex-row gap-5">
           <a href="post-template.html" class="w-full sm:w-56 h-48 sm:h-36 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 relative block group">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" 
@@ -243,23 +241,23 @@
           </div>
         </article>
 
-        <!-- 아티클 2 -->
+        <!-- 아티클 2: 오사카 3박 4일 최적 동선 가이드 (피클 원고 정식 탑재) -->
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col sm:flex-row gap-5">
-          <a href="#" class="w-full sm:w-56 h-48 sm:h-36 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 relative block">
-            <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80" 
-                 alt="도쿄 신주쿠 야경" 
-                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+          <a href="osaka-guide.html" class="w-full sm:w-56 h-48 sm:h-36 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 relative block group">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg" 
+                 alt="오사카 도톤보리 야경" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-slate-900 text-white text-[11px] font-bold rounded-md">
-              미식 & 동선
+              여행코스
             </span>
           </a>
           <div class="flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2 hover:text-brand-600 transition-colors">
-                <a href="#">도쿄 신주쿠역 첫 방문자 추천 코스: 동쪽 출구 vs 서쪽 출구 동선 요약</a>
+                <a href="osaka-guide.html">오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리</a>
               </h3>
               <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2 mb-3">
-                하루 이용객 350만 명의 복잡한 신주쿠역에서 길 잃지 않고 이치란 라멘 본점 및 가부키초 중심가로 최단 시간에 진입하는 출구별 길찾기 팁입니다.
+                오사카 3박 4일을 난바·신사이바시, 오사카성·우메다, 교토 당일치기, 귀국 쇼핑까지 네 권역으로 나눠 이동 시간과 요금을 공식 안내 기준으로 정리한 동선 가이드입니다.
               </p>
             </div>
             <div class="flex items-center justify-between text-xs text-slate-400 font-medium pt-2.5 border-t border-slate-100">
@@ -269,55 +267,29 @@
           </div>
         </article>
 
-        <!-- 아티클 3 -->
-        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col sm:flex-row gap-5">
-          <a href="#" class="w-full sm:w-56 h-48 sm:h-36 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 relative block">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
-                 alt="야키니쿠 맛집" 
-                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-amber-600 text-white text-[11px] font-bold rounded-md">
-              현지 맛집
-            </span>
-          </a>
-          <div class="flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2 hover:text-brand-600 transition-colors">
-                <a href="#">오사카 난바 도톤보리 가성비 야키니쿠 맛집 BEST 3 예약 및 웨이팅 현황</a>
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2 mb-3">
-                현지 직장인들이 자주 찾는 숨은 골목 야키니쿠 명소 3곳의 대표 부위별 요금과 대기 시간 최소화 노하우를 정리했습니다.
-              </p>
-            </div>
-            <div class="flex items-center justify-between text-xs text-slate-400 font-medium pt-2.5 border-t border-slate-100">
-              <span>2026년 12월 31일</span>
-              <span>읽는 시간 3분</span>
-            </div>
-          </div>
-        </article>
-
       </section>
 
 
       <!-- ==================================== -->
-      <!-- [우측 4열] flex-col h-full로 좌측과 완벽한 바닥 일치 -->
+      <!-- [우측 4열] 인기 가이드 랭킹 + 제휴 배너 (더미 제거 클린 버전) -->
       <!-- ==================================== -->
       <aside class="lg:col-span-4 flex flex-col justify-between h-full space-y-5">
         
-        <!-- 실시간 인기 가이드 TOP 5 -->
+        <!-- 실시간 인기 가이드 TOP (실제 작동하는 링크만 배치) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-1.5 border-b border-slate-100">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
               <h3 class="text-base font-bold text-slate-900">실시간 인기 가이드</h3>
             </div>
-            <span class="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">TOP 5</span>
+            <span class="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">TOP 2</span>
           </div>
 
-          <!-- TOP 1~5 목록 (1위 클릭 시 post-template.html 이동 연결) -->
+          <!-- TOP 1~2 목록 -->
           <div class="divide-y divide-slate-100">
             
-            <!-- 1위 -->
-            <a href="post-template.html" class="py-2.5 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
+            <!-- 1위: 다낭 오션뷰 -->
+            <a href="post-template.html" class="py-3 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
               <span class="w-6 h-6 rounded-lg bg-brand-500 text-white text-xs font-black flex items-center justify-center flex-shrink-0">1</span>
               <p class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
                 다낭 미케비치 가성비 오션뷰 숙소 BEST 3 위치 및 스펙
@@ -326,50 +298,20 @@
                    alt="1위" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 bg-slate-100">
             </a>
 
-            <!-- 2위 -->
-            <a href="#" class="py-2.5 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
+            <!-- 2위: 오사카 3박4일 -->
+            <a href="osaka-guide.html" class="py-3 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
               <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">2</span>
               <p class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
-                오사카 주유패스 1일권 vs 2일권 본전 뽑는 지하철 추천 동선
+                오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토·쇼핑
               </p>
-              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=120&q=80" 
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg" 
                    alt="2위" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 bg-slate-100">
-            </a>
-
-            <!-- 3위 -->
-            <a href="#" class="py-2.5 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
-              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">3</span>
-              <p class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
-                도쿄 나리타 공항에서 신주쿠역 가는 3가지 방법 총정리
-              </p>
-              <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=120&q=80" 
-                   alt="3위" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 bg-slate-100">
-            </a>
-
-            <!-- 4위 -->
-            <a href="#" class="py-2.5 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
-              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">4</span>
-              <p class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
-                후쿠오카 하카타역 모츠나베 맛집 웨이팅 현황 및 예약 링크
-              </p>
-              <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=120&q=80" 
-                   alt="4위" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 bg-slate-100">
-            </a>
-
-            <!-- 5위 -->
-            <a href="#" class="py-2.5 flex items-center gap-3.5 group hover:bg-slate-50/80 -mx-1.5 px-1.5 rounded-xl transition-colors">
-              <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center flex-shrink-0">5</span>
-              <p class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-brand-600 transition-colors leading-snug">
-                방콕 수완나품 공항 유심 수령 및 시내 볼트 택시 탑승 요령
-              </p>
-              <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=120&q=80" 
-                   alt="5위" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 bg-slate-100">
             </a>
 
           </div>
         </div>
 
-        <!-- 우측 하단 제휴마케팅 배너 (flex-1로 바닥 수평선 100% 자동 일치) -->
+        <!-- 우측 하단 제휴마케팅 배너 -->
         <div class="p-5 bg-slate-900 rounded-2xl text-white shadow-sm border border-slate-800 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -384,7 +326,7 @@
             </p>
           </div>
 
-          <!-- 번짐 없는 또렷한 CTA 버튼 2개 -->
+          <!-- CTA 버튼 2개 -->
           <div class="grid grid-cols-2 gap-2 pt-3">
             <a href="https://www.agoda.com" target="_blank" rel="sponsored nofollow"
                class="py-2.5 px-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold text-center transition-colors flex items-center justify-center gap-1 shadow-sm">
@@ -421,33 +363,26 @@
   <!-- 6. 인터랙션 자바스크립트 -->
   <!-- ========================================== -->
   <script>
-    // 드로어 열기
     function openDrawer() {
       const backdrop = document.getElementById('drawer-backdrop');
       const drawer = document.getElementById('drawer-menu');
-      
       backdrop.classList.remove('opacity-0', 'pointer-events-none');
       backdrop.classList.add('opacity-100', 'pointer-events-auto');
-      
       drawer.classList.remove('translate-x-full');
       drawer.classList.add('translate-x-0');
       document.body.style.overflow = 'hidden';
     }
 
-    // 드로어 닫기
     function closeDrawer() {
       const backdrop = document.getElementById('drawer-backdrop');
       const drawer = document.getElementById('drawer-menu');
-      
       backdrop.classList.remove('opacity-100', 'pointer-events-auto');
       backdrop.classList.add('opacity-0', 'pointer-events-none');
-      
       drawer.classList.remove('translate-x-0');
       drawer.classList.add('translate-x-full');
       document.body.style.overflow = '';
     }
 
-    // 모바일 검색창 토글
     function toggleMobileSearch() {
       const searchBar = document.getElementById('mobile-search-bar');
       searchBar.classList.toggle('hidden');

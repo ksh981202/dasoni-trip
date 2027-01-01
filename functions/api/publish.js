@@ -1,12 +1,12 @@
 /**
  * Cloudflare Pages Function: /api/publish
- * 피클(Pickle) AI Webhook 수신 및 자동 배포 처리기
+ * 피클(Pickle) AI Webhook 수신, HTML 조립 및 메인 피드 자동 동기화
  */
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
 
-    // 1. 보안 토큰 검증 (피클이 보낸 Bearer Token 확인)
+    // 1. 보안 토큰 검증
     const authHeader = request.headers.get("Authorization") || "";
     const expectedToken = env.WEBHOOK_SECRET_KEY || "dasoni_pickle_secret_token_9821";
     
@@ -17,7 +17,7 @@ export async function onRequestPost(context) {
       });
     }
 
-    // 2. 피클이 보낸 원고 데이터(JSON) 파싱
+    // 2. 피클 원고 데이터 수신
     const payload = await request.json();
     const {
       title,
@@ -32,13 +32,13 @@ export async function onRequestPost(context) {
     } = payload;
 
     if (!title || !content) {
-      return new Response(JSON.stringify({ error: "필수 데이터(title, content)가 누락되었습니다." }), {
+      return new Response(JSON.stringify({ error: "필수 데이터 누락" }), {
         status: 400,
         headers: { "Content-Type": "application/json; charset=utf-8" }
       });
     }
 
-    // 3. 3줄 요약 HTML 리스트 자동 조립
+    // 3. 3줄 요약 HTML
     const summaryHtml = Array.isArray(summary) && summary.length > 0
       ? summary.map((item, idx) => `
         <li class="flex items-start gap-2">
@@ -47,8 +47,9 @@ export async function onRequestPost(context) {
         </li>`).join("")
       : `<li class="flex items-start gap-2"><span class="text-brand-600 font-bold">1.</span><span>${description || title}</span></li>`;
 
-    // 4. post-template.html 표준 규격 기반 최종 완성형 HTML 조립
     const safeSlug = slug || `post-${Date.now()}`;
+
+    // 4. 완성형 글 HTML 조립
     const fullHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -70,33 +71,34 @@ export async function onRequestPost(context) {
   </script>
   <style>
     body { font-family: 'SUIT', sans-serif; letter-spacing: -0.025em; background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
-    .article-body h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; line-height: 1.35; letter-spacing: -0.03em; }
-    .article-body h3 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin-top: 2.25rem; margin-bottom: 1rem; line-height: 1.4; }
-    .article-body p { font-size: 1.08rem; line-height: 1.9; color: #334155; margin-bottom: 1.5rem; word-break: keep-all; }
-    .article-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #334155; font-size: 1.05rem; line-height: 1.85; }
+    .article-body h2 { font-size: 1.45rem; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; line-height: 1.35; letter-spacing: -0.03em; }
+    .article-body h3 { font-size: 1.2rem; font-weight: 700; color: #1e293b; margin-top: 2.25rem; margin-bottom: 1rem; line-height: 1.4; }
+    .article-body p { font-size: 1.05rem; line-height: 1.9; color: #334155; margin-bottom: 1.4rem; word-break: keep-all; }
+    .article-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: #334155; font-size: 1.02rem; line-height: 1.85; }
     .article-body strong { color: #0f172a; font-weight: 700; }
     .article-body table { width: 100%; text-align: left; font-size: 0.875rem; border-collapse: collapse; margin: 1.75rem 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden; display: block; overflow-x: auto; }
     .article-body th { background-color: #f8fafc; padding: 0.85rem 1rem; font-weight: 700; color: #334155; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
     .article-body td { padding: 0.85rem 1rem; color: #475569; border-bottom: 1px solid #f1f5f9; vertical-align: top; line-height: 1.6; }
+    .article-body tr:hover td { background-color: #f8fafc; }
     .article-body .tip-box { margin: 1.75rem 0; padding: 1.25rem; background-color: #f1f5f9; border-left: 4px solid #10b981; border-radius: 0 0.75rem 0.75rem 0; font-size: 0.925rem; line-height: 1.75; color: #334155; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center flex-shrink-0"><span class="text-2xl sm:text-3xl font-black text-brand-600 tracking-tight">DASONI</span></a>
+      <a href="https://dasonitrip.com" class="flex items-center flex-shrink-0"><span class="text-2xl sm:text-3xl font-black text-brand-600 tracking-tight">DASONI</span></a>
       <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700">
-        <a href="index.html" class="hover:text-brand-600 transition-colors">여행지</a>
-        <a href="index.html" class="hover:text-brand-600 transition-colors">여행코스</a>
-        <a href="index.html" class="hover:text-brand-600 transition-colors">여행의 발견</a>
-        <a href="index.html" class="hover:text-brand-600 transition-colors">여행 가이드</a>
+        <a href="https://dasonitrip.com" class="hover:text-brand-600 transition-colors">여행지</a>
+        <a href="https://dasonitrip.com" class="hover:text-brand-600 transition-colors">여행코스</a>
+        <a href="https://dasonitrip.com" class="hover:text-brand-600 transition-colors">여행의 발견</a>
+        <a href="https://dasonitrip.com" class="hover:text-brand-600 transition-colors">여행 가이드</a>
       </nav>
     </div>
   </header>
 
   <main class="flex-1 max-w-[860px] mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-4 font-medium">
-      <a href="index.html" class="hover:text-brand-600 transition-colors">홈</a><span>/</span>
+      <a href="https://dasonitrip.com" class="hover:text-brand-600 transition-colors">홈</a><span>/</span>
       <span>여행지</span><span>/</span>
       <span class="text-slate-600 font-semibold">${category}</span>
     </nav>
@@ -152,15 +154,33 @@ export async function onRequestPost(context) {
 </body>
 </html>`;
 
-    // 5. Cloudflare KV 또는 R2 스토리지에 HTML 파일 저장 (바인딩 시)
+    // 5. Cloudflare KV에 글 저장
     if (env.DASONI_KV) {
       await env.DASONI_KV.put(`post:${safeSlug}`, fullHtml);
+      
+      // 메인 홈 피드용 목록 데이터도 KV에 최신순 누적 저장
+      try {
+        const rawList = await env.DASONI_KV.get("post_list");
+        let list = rawList ? JSON.parse(rawList) : [];
+        list = list.filter(item => item.slug !== safeSlug);
+        list.unshift({
+          slug: safeSlug,
+          title,
+          category,
+          description,
+          thumbnail,
+          published_at,
+          url: `https://dasonitrip.com/posts/${safeSlug}.html`
+        });
+        await env.DASONI_KV.put("post_list", JSON.stringify(list.slice(0, 30)));
+      } catch (e) {}
     }
 
+    // 6. 정확한 공식 도메인 URL로 성공 응답 반환
     return new Response(JSON.stringify({
       success: true,
       message: "성공적으로 글이 조립되어 배포되었습니다.",
-      url: `https://dasoni-trip.com/posts/${safeSlug}.html`,
+      url: `https://dasonitrip.com/posts/${safeSlug}.html`,
       slug: safeSlug
     }), {
       status: 200,

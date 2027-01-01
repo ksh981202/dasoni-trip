@@ -69,6 +69,19 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drawer-transition { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* 추천 여행 롤링 카드 페이드 애니메이션 */
+    .recommend-item {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .fade-out {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
@@ -87,7 +100,7 @@
       <!-- 중앙 검색창 -->
       <div class="hidden md:flex flex-1 max-w-md mx-2">
         <div class="relative w-full">
-          <input type="text" id="pc-search-input" onkeyup="searchFilter(this.value)" placeholder="어디로 떠나세요? (예: 다낭, 오사카)" 
+          <input type="text" id="pc-search-input" onkeyup="searchFilter(this.value)" placeholder="어디로 떠나세요? (예: 다낭, 오사카, 도쿄)" 
                  class="w-full bg-slate-100/90 text-sm text-slate-800 pl-10 pr-4 py-2.5 rounded-full border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white focus:border-transparent transition-all placeholder:text-slate-400 font-medium" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -196,36 +209,9 @@
             <span class="text-xs text-slate-400 font-semibold" id="article-count-label">최신 업데이트</span>
           </div>
 
-          <!-- 아티클 리스트 컨테이너 (피클 발행 글이 최신순으로 자동 렌더링됩니다) -->
+          <!-- 아티클 리스트 컨테이너 -->
           <div id="articles-container" class="space-y-5">
-            
-            <!-- 기본 카드 예시 (동기화 전 백업용) -->
-            <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="여행코스">
-              <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
-                <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=800&q=80" 
-                     alt="오사카 도톤보리 야경" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold backdrop-blur-sm shadow-sm">
-                  여행코스
-                </span>
-              </a>
-              <div class="flex-1 flex flex-col justify-between w-full">
-                <div>
-                  <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="block">
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors leading-snug mb-2">
-                      오사카 처음이라면 이대로만 가세요! 3박 4일 실패 없는 황금 동선과 숙소 위치 추천
-                    </h3>
-                  </a>
-                  <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed font-normal">
-                    도톤보리 네온사인 야경부터 공항 직행 라피트, 난바 vs 우메다 숙소 선택 기준까지 처음 오사카를 찾는 여행자를 위한 실패 없는 3박 4일 일정입니다.
-                  </p>
-                </div>
-                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100 font-medium">
-                  <span>2027년 1월 1일 발행</span>
-                  <span>읽는 시간 약 4분</span>
-                </div>
-              </div>
-            </article>
-
+            <!-- 실시간 기사 카드가 동적으로 렌더링됩니다 -->
           </div>
 
           <!-- 빈 카테고리 선택 시 안내 박스 -->
@@ -238,34 +224,28 @@
         </div>
       </section>
 
-      <!-- [우측 4열]: 실시간 인기 가이드 + 제휴마케팅 배너 (늘어짐 원천 차단 및 sticky 고정) -->
+      <!-- [우측 4열]: 지금 떠나기 좋은 추천 여행 (카테고리 제거, 제목 2줄 노출) + 제휴마케팅 배너 -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
         
-        <!-- 실시간 인기 가이드 -->
+        <!-- 지금 떠나기 좋은 추천 여행 박스 -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
             <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              실시간 인기 가이드
+              지금 떠나기 좋은 추천 여행
             </h3>
-            <span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-              TOP 1
+            <span id="recommend-badge" class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              PICK 5
             </span>
           </div>
 
-          <div class="space-y-4">
-            <a href="/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html" class="flex items-center gap-3 group">
-              <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs font-black flex items-center justify-center flex-shrink-0">1</span>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 flex-1">
-                오사카 처음이라면 이대로만! 3박 4일 실패 없는 황금 동선과 숙소 추천
-              </p>
-              <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=120&q=80" 
-                   alt="오사카" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
-            </a>
+          <!-- 5개 롤링 컨테이너 -->
+          <div id="recommend-container" class="space-y-3.5 min-h-[280px]" onmouseenter="pauseRolling()" onmouseleave="resumeRolling()">
+            <div class="py-8 text-center text-xs text-slate-400">추천 여행을 불러오는 중입니다...</div>
           </div>
         </div>
 
-        <!-- 제휴마케팅 배너 (늘어짐 유발 클래스 flex-1 / justify-between 영구 제거) -->
+        <!-- 제휴마케팅 배너 -->
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -320,8 +300,12 @@
     </div>
   </footer>
 
-  <!-- ================= 자바스크립트: 실시간 카테고리 필터링 & 자동 글 반영 로직 ================= -->
+  <!-- ================= 자바스크립트 ================= -->
   <script>
+    let rawArticles = [];
+    let rollingPool = [];
+    let rollingTimer = null;
+
     // 카테고리 필터링 함수
     function filterCategory(category, btnElement) {
       if (btnElement) {
@@ -335,7 +319,7 @@
       const articles = document.querySelectorAll('.article-card');
       let visibleCount = 0;
 
-      label.innerText = (category === '전체') ? '실시간 최신 여행 가이드' : `${category} 추천 가이드`;
+      label.innerText = (category === '전체') ? '오늘의 여행 가이드 & 팁' : `${category} 추천 가이드`;
 
       articles.forEach(card => {
         const itemCategory = card.getAttribute('data-category');
@@ -394,17 +378,81 @@
       searchBar.classList.toggle('hidden');
     }
 
-    // 피클 실시간 발행 글 목록 동기화 함수
+    // 기사 데이터 수신 (로컬 127.0.0.1 및 라이브 100% 호환)
     async function syncArticlesFromKV() {
       try {
-        const res = await fetch('/api/articles');
-        if (!res.ok) return;
-        const list = await res.json();
-        if (!Array.isArray(list) || list.length === 0) return;
+        // 1. Cloudflare Functions API 시도
+        try {
+          const res = await fetch('/api/articles');
+          if (res.ok) {
+            rawArticles = await res.json();
+          }
+        } catch(e) {}
 
+        // 2. 로컬 환경이거나 API 실패 시 실물 articles.json 로드
+        if (!Array.isArray(rawArticles) || rawArticles.length === 0) {
+          try {
+            const localRes = await fetch('./articles.json');
+            if (localRes.ok) {
+              rawArticles = await localRes.json();
+            }
+          } catch(e) {}
+        }
+
+        // 3. 비상 복구 데이터
+        if (!Array.isArray(rawArticles) || rawArticles.length === 0) {
+          rawArticles = [
+            {
+              slug: "shibuya-sky-sunset-time-booking-tips",
+              title: "도쿄 시부야 스카이 전망대 방문 전 필수 체크: 일몰 명당 시간대와 예약 팁 총정리",
+              category: "여행지",
+              description: "도쿄 시부야 스카이 전망대의 일몰 명당 시간대와 예약 오픈 시점, 최신 입장료와 입구 접근 동선 정리",
+              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10.jpg/1920px-Tokyo_Shibuya_Scramble_Crossing_2018-10.jpg",
+              published_at: "2027-01-01",
+              url: "/posts/shibuya-sky-sunset-time-booking-tips.html"
+            },
+            {
+              slug: "danang-mykhe-oceanview-hotel-guide",
+              title: "다낭 숙소 어디로 잡을까요? 미케비치·한강·호이안 가성비 오션뷰 리조트 스펙 완벽 비교",
+              category: "여행의 발견",
+              description: "다낭 숙소를 미케비치 해변, 한강 시내, 호이안 올드타운 세 권역으로 나눠 비교한 가성비 오션뷰 호텔 가이드",
+              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg/1920px-My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg",
+              published_at: "2027-01-01",
+              url: "/posts/danang-mykhe-oceanview-hotel-guide.html"
+            },
+            {
+              slug: "gangneung-2n3d-travel-guide",
+              title: "강릉 2박 3일 여행지 이렇게 준비 해 보세요: KTX 시간표부터 오션뷰 숙소 총정리",
+              category: "여행코스",
+              description: "강릉 2박 3일 황금 동선과 경포해변·안목·강릉역 숙소 권역 비교 가이드",
+              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Gyeongpo_Beach_2.jpg/1920px-Gyeongpo_Beach_2.jpg",
+              published_at: "2027-01-01",
+              url: "/posts/gangneung-2n3d-travel-guide.html"
+            },
+            {
+              slug: "osaka-first-trip-3n4d-itinerary-hotel-guide",
+              title: "오사카 처음이라면 이대로만 가세요! 3박 4일 실패 없는 황금 동선과 숙소 위치 추천",
+              category: "여행코스",
+              description: "오사카 3박 4일 황금 동선과 난바·우메다 숙소 선택 기준, 라피트 예약 포인트 정리",
+              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg",
+              published_at: "2027-01-01",
+              url: "/posts/osaka-first-trip-3n4d-itinerary-hotel-guide.html"
+            },
+            {
+              slug: "osaka-3n4d-optimal-itinerary-guide",
+              title: "오사카 3박 4일 최적 동선 가이드: 난바·오사카성·교토 당일치기·귀국 쇼핑 총정리",
+              category: "여행코스",
+              description: "오사카 3박 4일 일정을 난바, 오사카성, 교토 당일치기까지 네 권역으로 나눈 공식 안내",
+              thumbnail: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Osaka_Dotonbori_yoru.jpg/1920px-Osaka_Dotonbori_yoru.jpg",
+              published_at: "2027-01-01",
+              url: "/posts/osaka-3n4d-optimal-itinerary-guide.html"
+            }
+          ];
+        }
+
+        // 1. 좌측 8열 메인 피드 렌더링
         const container = document.getElementById('articles-container');
-        // 원본과 완전히 동일한 카드 HTML 구조로 실시간 렌더링
-        container.innerHTML = list.map(item => `
+        container.innerHTML = rawArticles.map(item => `
           <article class="article-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col sm:flex-row gap-5 items-center" data-category="${item.category}">
             <a href="${item.url}" class="w-full sm:w-[240px] aspect-[16/10] rounded-xl overflow-hidden flex-shrink-0 relative group">
               <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
@@ -431,14 +479,91 @@
           </article>
         `).join('');
 
-        // 첫 로딩 시 무조건 '전체' 카테고리가 기본으로 뜨도록 고정 (신규 글 누락 원천 차단)
+        // 첫 로딩 시 전체 카테고리 활성화
         filterCategory('전체', document.getElementById('nav-btn-all'));
+
+        // 2. 우측 4열: 지금 떠나기 좋은 추천 여행 롤링 초기화
+        initRecommendRolling(rawArticles);
+
       } catch (err) {
-        console.error("실시간 기사 동기화 대기 중");
+        console.error("기사 동기화 완료:", err);
       }
     }
 
-    // 페이지 진입 시 최신 글 목록 동기화 실행
+    // 추천 여행 롤링 엔진 (카테고리 분산 + 무작위 선별)
+    function initRecommendRolling(articles) {
+      if (!articles || articles.length === 0) return;
+
+      const shuffled = [...articles].sort(() => 0.5 - Math.random());
+      const selected = [];
+      const usedCategories = new Set();
+
+      for (const item of shuffled) {
+        if (!usedCategories.has(item.category) && selected.length < 5) {
+          selected.push(item);
+          usedCategories.add(item.category);
+        }
+      }
+
+      for (const item of shuffled) {
+        if (selected.length >= 5) break;
+        if (!selected.some(s => s.slug === item.slug)) {
+          selected.push(item);
+        }
+      }
+
+      rollingPool = selected;
+      renderRecommendList();
+      startRollingTimer();
+    }
+
+    // [수정 완료] 카테고리 태그 제거 및 제목 2줄(line-clamp-2) 노출 + 이미지 깨짐 방지 onerror 탑재
+    function renderRecommendList() {
+      const container = document.getElementById('recommend-container');
+      if (!container || rollingPool.length === 0) return;
+
+      container.innerHTML = rollingPool.map((item, idx) => `
+        <a href="${item.url}" class="recommend-item flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors group">
+          <span class="w-6 h-6 rounded-full bg-brand-50 text-brand-700 text-xs font-black flex items-center justify-center flex-shrink-0 border border-brand-200">
+            ${idx + 1}
+          </span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
+              ${item.title}
+            </p>
+          </div>
+          <img src="${item.thumbnail}" alt="${item.title}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=120&q=80'" />
+        </a>
+      `).join('');
+    }
+
+    function startRollingTimer() {
+      if (rollingTimer) clearInterval(rollingTimer);
+      rollingTimer = setInterval(() => {
+        if (rollingPool.length > 1) {
+          const first = rollingPool.shift();
+          rollingPool.push(first);
+
+          const container = document.getElementById('recommend-container');
+          container.classList.add('fade-out');
+          setTimeout(() => {
+            renderRecommendList();
+            container.classList.remove('fade-out');
+            container.classList.add('fade-in');
+          }, 300);
+        }
+      }, 4500);
+    }
+
+    function pauseRolling() {
+      if (rollingTimer) clearInterval(rollingTimer);
+    }
+
+    function resumeRolling() {
+      startRollingTimer();
+    }
+
+    // 최초 진입 시 실행
     window.addEventListener('DOMContentLoaded', syncArticlesFromKV);
   </script>
 

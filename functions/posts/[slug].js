@@ -24,13 +24,18 @@ export async function onRequestGet(context) {
   let descMatch = rawData.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i);
   let pageDesc = descMatch ? descMatch[1].trim() : "신뢰할 수 있는 공식 안내와 검증된 경로 기반의 팩트 여행 가이드";
 
-  // 3. 본문 정제
+  // 3. 본문 정제: 제목 하단 밋밋한 회색 설명문은 본문에서 제거하고, 순수 본문(content)을 바로 연결
   let cleanBody = rawData;
 
   const startIdx = cleanBody.indexOf('<div class="pb-6 mb-8 border-b');
   if (startIdx !== -1) {
     cleanBody = cleanBody.substring(startIdx);
   }
+
+  // [핵심 적용] 제목 바로 밑에 고정 출력되던 회색 description 텍스트 문단만 정확히 화면에서 제거
+  // (구글 SEO용 메타태그에는 아래 <head>에서 완벽하게 유지됩니다)
+  cleanBody = cleanBody.replace(/<p class="text-sm sm:text-base text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
+  cleanBody = cleanBody.replace(/<p class="text-xs sm:text-sm text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
 
   // 외곽 프레임만 정확히 제거 (본문 내부 보호)
   cleanBody = cleanBody.replace(/<!DOCTYPE[\s\S]*?<body[^>]*>/i, "");
@@ -191,7 +196,7 @@ export async function onRequestGet(context) {
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 본문 카드 -->
+      <!-- [좌측 8열]: 본문 카드 (제목 바로 아래 회색 문단 삭제 완료) -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
         ${cleanBody}
       </article>

@@ -64,6 +64,10 @@ export async function onRequestGet(context) {
   <meta name="description" content="${pageDesc}" />
   <link rel="canonical" href="https://dasonitrip.com/posts/${rawSlug}.html" />
 
+  <!-- 구글 애드센스 공식 인증 및 광고 스크립트 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2534306833963658"
+       crossorigin="anonymous"></script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>

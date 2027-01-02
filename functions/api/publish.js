@@ -14,7 +14,7 @@ export async function onRequestPost(context) {
     }
 
     const payload = await request.json();
-    const { title, slug, content, category, description, thumbnail, summary, published_at } = payload;
+    const { title, slug, content, category, description, thumbnail, published_at } = payload;
 
     if (!title || !content) {
       return new Response(JSON.stringify({ error: "title and content are required" }), {
@@ -32,7 +32,8 @@ export async function onRequestPost(context) {
     const postThumb = thumbnail || "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80";
     const postDesc = description || title;
 
-    // 2. 피클이 보낸 순수 본문 HTML 조립 (외곽 헤더/푸터/사이드바 일체 배제)
+    // 2. [핵심 수정] 바깥에서 자동으로 박던 회색 설명글, 중복 사진, 중복 요약박스 3가지를 완전히 삭제!
+    // 제목(H1) 헤더만 깔끔하게 남기고, 그 바로 아래 피클의 6단계 프리미엄 인트로 세트가 단 1번 완벽하게 시작됩니다.
     let bodyOnlyHtml = `
       <div class="pb-6 mb-8 border-b border-slate-100">
         <div class="flex items-center gap-2.5 text-xs font-bold text-emerald-600 mb-3">
@@ -40,39 +41,12 @@ export async function onRequestPost(context) {
           <span class="text-slate-300">·</span>
           <span class="text-slate-400 font-medium">${postDate} 발행</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-2 tracking-tight">
           ${title}
         </h1>
-        ${postDesc ? `<p class="text-sm sm:text-base text-slate-500 leading-relaxed font-normal">${postDesc}</p>` : ""}
       </div>
-    `;
 
-    // 3줄 요약 박스가 있는 경우
-    if (summary && Array.isArray(summary) && summary.length > 0) {
-      bodyOnlyHtml += `
-        <div class="my-8 p-6 rounded-2xl bg-slate-900 text-white shadow-md border border-slate-800">
-          <div class="text-[11px] font-extrabold text-emerald-400 tracking-widest uppercase mb-3 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>DASONI FACT SUMMARY</span>
-          </div>
-          <ul class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
-            ${summary.map(item => `<li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold shrink-0">✓</span><span>${item}</span></li>`).join("")}
-          </ul>
-        </div>
-      `;
-    }
-
-    // 대표 썸네일
-    if (postThumb) {
-      bodyOnlyHtml += `
-        <figure class="my-8 overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-          <img src="${postThumb}" alt="${title}" class="w-full aspect-[16/9] object-cover" loading="lazy" />
-        </figure>
-      `;
-    }
-
-    // 피클 작성 순수 본문 내용
-    bodyOnlyHtml += `
+      <!-- 피클이 조립한 완성형 본문(에디터 리드문 + 와이드 사진 + 감성 서론 + 4대 지표 + FACT SUMMARY) 단일 출력 -->
       <div class="post-article-content text-slate-800 leading-relaxed text-[16px] sm:text-[17px]">
         ${content}
       </div>
@@ -82,7 +56,7 @@ export async function onRequestPost(context) {
     if (env.DASONI_KV) {
       await env.DASONI_KV.put(`post:${safeSlug}`, bodyOnlyHtml);
 
-      // 메인 홈 목록(post_list) 메타데이터 업데이트
+      // 메인 홈 목록(post_list) 메타데이터 업데이트 (설명문과 썸네일은 메인 카드용으로 완벽 보존)
       let currentList = [];
       try {
         const rawList = await env.DASONI_KV.get("post_list");

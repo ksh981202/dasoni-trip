@@ -32,7 +32,7 @@ export async function onRequestGet(context) {
     cleanBody = cleanBody.substring(startIdx);
   }
 
-  // [핵심 적용] 제목 바로 밑에 고정 출력되던 회색 description 텍스트 문단만 정확히 화면에서 제거
+  // 제목 바로 밑에 고정 출력되던 회색 description 텍스트 문단만 정확히 화면에서 제거
   cleanBody = cleanBody.replace(/<p class="text-sm sm:text-base text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
   cleanBody = cleanBody.replace(/<p class="text-xs sm:text-sm text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
 
@@ -54,7 +54,7 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
-  // 4. 공식 로고 및 중앙 제휴 배너 엔진이 반영된 단일 12그리드 조립
+  // 4. 공식 로고 및 소프트 라운드 박스 고지가 반영된 단일 12그리드 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -122,11 +122,11 @@ export async function onRequestGet(context) {
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- ================= 01. 공식 글로벌 헤더 (정식 나침반 로고 탑재) ================= -->
+  <!-- ================= 01. 공식 글로벌 헤더 ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       
-      <!-- 로고 (정식 나침반 이미지 적용) -->
+      <!-- 로고 -->
       <a href="/" class="flex items-center flex-shrink-0 group">
         <img src="/logo.png" alt="DASONI TRIP" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
@@ -155,7 +155,7 @@ export async function onRequestGet(context) {
         <a href="/#category=여행 가이드" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors">여행 가이드</a>
       </nav>
 
-      <!-- 모바일 전용: 삼선 햄버거 버튼 -->
+      <!-- 모바일 전용 햄버거 버튼 -->
       <div class="flex lg:hidden items-center">
         <button type="button" onclick="openDetailDrawer()" class="p-2 -mr-1 rounded-xl text-slate-700 hover:text-emerald-600 hover:bg-slate-100 transition-colors focus:outline-none" aria-label="메뉴 열기">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -167,7 +167,7 @@ export async function onRequestGet(context) {
     </div>
   </header>
 
-  <!-- ================= 모바일 슬라이드 드로어 메뉴 ================= -->
+  <!-- ================= 모바일 슬라이드 드로어 ================= -->
   <div id="detail-drawer-backdrop" onclick="closeDetailDrawer()" class="fixed inset-0 bg-slate-900/50 z-50 hidden transition-opacity duration-300 opacity-0"></div>
   <div id="detail-drawer-menu" class="fixed top-0 right-0 bottom-0 w-[280px] bg-white z-50 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out p-6">
     <div>
@@ -194,19 +194,30 @@ export async function onRequestGet(context) {
     </div>
   </div>
 
-  <!-- ================= 02. 메인과 100% 동일한 단일 12그리드 ================= -->
+  <!-- ================= 02. 본문 12그리드 ================= -->
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 본문 카드 (제목 바로 아래 회색 문단 삭제 완벽 유지) -->
+      <!-- [좌측 8열]: 본문 카드 -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
+        
+        <!-- [확정] 2안 슬레이트 소프트 라운드 박스 (모던 카드형) -->
+        <div class="mb-7 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-xs sm:text-[13px] text-slate-600 font-medium">
+          <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="leading-relaxed text-slate-600 font-medium">
+            ※ 본 가이드의 일부 링크는 제휴 수수료를 지원받을 수 있으며, 독자 부담금은 없습니다.
+          </span>
+        </div>
+
         ${cleanBody}
       </article>
 
       <!-- [우측 4열]: 사이드바 (추천 여행 + 중앙 스위치 제휴 배너) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
-        <!-- 지금 떠나기 좋은 추천 여행 -->
+        <!-- 추천 여행 PICK 5 -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
             <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
@@ -239,7 +250,7 @@ export async function onRequestGet(context) {
           </div>
         </div>
 
-        <!-- [스위치 모듈] 제휴 광고 배너 슬롯 (banners.json 자동 주입) -->
+        <!-- 제휴 배너 슬롯 (banners.json 연동) -->
         <div id="affiliate-banner-slot" class="space-y-4"></div>
 
       </aside>
@@ -269,7 +280,6 @@ export async function onRequestGet(context) {
     </div>
   </footer>
 
-  <!-- 모바일 드로어 제어 스크립트 -->
   <script>
     function openDetailDrawer() {
       const backdrop = document.getElementById('detail-drawer-backdrop');

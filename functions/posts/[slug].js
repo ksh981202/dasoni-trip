@@ -33,7 +33,6 @@ export async function onRequestGet(context) {
   }
 
   // [핵심 적용] 제목 바로 밑에 고정 출력되던 회색 description 텍스트 문단만 정확히 화면에서 제거
-  // (구글 SEO용 메타태그에는 아래 <head>에서 완벽하게 유지됩니다)
   cleanBody = cleanBody.replace(/<p class="text-sm sm:text-base text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
   cleanBody = cleanBody.replace(/<p class="text-xs sm:text-sm text-slate-600[^>]*>[\s\S]*?<\/p>/i, "");
 
@@ -55,7 +54,7 @@ export async function onRequestGet(context) {
   cleanBody = cleanBody.replace(/<div class="grid grid-cols-1 lg:grid-cols-12[^>]*>/gi, "");
   cleanBody = cleanBody.replace(/max-w-\[[^\]]+\]/gi, "w-full");
 
-  // 4. 공식 로고 이미지가 반영된 단일 12그리드 조립
+  // 4. 공식 로고 및 중앙 제휴 배너 엔진이 반영된 단일 12그리드 조립
   const finalHtml = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -117,6 +116,9 @@ export async function onRequestGet(context) {
       -webkit-overflow-scrolling: touch !important;
     }
   </style>
+
+  <!-- 중앙 제휴 배너 엔진 모듈 로드 -->
+  <script src="/affiliate/affiliate-manager.js" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
@@ -196,12 +198,12 @@ export async function onRequestGet(context) {
   <main class="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
       
-      <!-- [좌측 8열]: 본문 카드 (제목 바로 아래 회색 문단 삭제 완료) -->
+      <!-- [좌측 8열]: 본문 카드 (제목 바로 아래 회색 문단 삭제 완벽 유지) -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-sm leading-relaxed article-wrap w-full overflow-hidden">
         ${cleanBody}
       </article>
 
-      <!-- [우측 4열]: 사이드바 (추천 여행 + 제휴 배너) -->
+      <!-- [우측 4열]: 사이드바 (추천 여행 + 중앙 스위치 제휴 배너) -->
       <aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24 w-full">
         
         <!-- 지금 떠나기 좋은 추천 여행 -->
@@ -237,31 +239,8 @@ export async function onRequestGet(context) {
           </div>
         </div>
 
-        <!-- 공식 제휴마케팅 배너 -->
-        <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md border border-slate-700/60">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
-              EXCLUSIVE PARTNERSHIP
-            </span>
-            <span class="text-[11px] text-slate-400 font-medium">공식 제휴 특가</span>
-          </div>
-          <h4 class="text-base sm:text-lg font-black tracking-tight mb-1.5">
-            전 세계 숙소 & 투어 시크릿 할인
-          </h4>
-          <p class="text-xs text-slate-300 leading-relaxed mb-5 font-normal">
-            다소니 독자 전용 아고다 최대 12% 추가 할인 및 클룩 현지 액티비티 즉시 할인 쿠폰팩을 제공합니다.
-          </p>
-          <div class="grid grid-cols-2 gap-2">
-            <a href="https://www.agoda.com" target="_blank" rel="sponsored nofollow" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs text-center transition-colors flex items-center justify-center gap-1 shadow-sm">
-              <span>아고다 쿠폰</span>
-              <span class="text-[10px]">↗</span>
-            </a>
-            <a href="https://www.klook.com" target="_blank" rel="sponsored nofollow" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center transition-colors border border-slate-600 flex items-center justify-center gap-1">
-              <span>클룩 투어할인</span>
-              <span class="text-[10px]">↗</span>
-            </a>
-          </div>
-        </div>
+        <!-- [스위치 모듈] 제휴 광고 배너 슬롯 (banners.json 자동 주입) -->
+        <div id="affiliate-banner-slot" class="space-y-4"></div>
 
       </aside>
 

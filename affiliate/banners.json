@@ -1,0 +1,41 @@
+[
+  {
+    "id": "klook",
+    "active": true,
+    "position": "all",
+    "badge": "공식 제휴 특가",
+    "title": "전 세계 투어 & 액티비티 특가",
+    "description": "다소니 독자 전용 클룩 현지 액티비티 즉시 할인 쿠폰팩 제공",
+    "btn_text": "클룩 투어할인",
+    "url": "https://affiliate.klook.com/redirect?aid=151819&aff_adid=1738058&k_site=https%3A%2F%2Fwww.klook.com%2F",
+    "theme": "emerald",
+    "target": "_blank",
+    "rel": "sponsored nofollow"
+  },
+  {
+    "id": "agoda",
+    "active": true,
+    "position": "all",
+    "badge": "아고다 공식 할인",
+    "title": "전 세계 숙소 & 호텔 시크릿 할인",
+    "description": "다소니 독자 전용 아고다 최대 12% 추가 할인 시크릿 링크",
+    "btn_text": "아고다 쿠폰",
+    "url": "https://www.agoda.com",
+    "theme": "dark",
+    "target": "_blank",
+    "rel": "sponsored nofollow"
+  },
+  {
+    "id": "tripcom",
+    "active": false,
+    "position": "all",
+    "badge": "트립닷컴 특가",
+    "title": "글로벌 항공권 & 호텔 통합 예약",
+    "description": "트립닷컴 단독 최저가 보상제 및 항공권 즉시 할인",
+    "btn_text": "트립닷컴 예약",
+    "url": "https://kr.trip.com",
+    "theme": "blue",
+    "target": "_blank",
+    "rel": "sponsored nofollow"
+  }
+]

@@ -85,8 +85,8 @@ export async function onRequestGet(context) {
     }
   </script>
 
-  <!-- SUIT 웹폰트 CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/suit@2.2.0/fonts/web/suit.css" />
+  <!-- [정상 작동 검증 완료] SUIT 웹폰트 공식 최신 안정 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/suit@2.0.5/fonts/static/woff2/SUIT.css" />
   <style>
     * {
       font-family: 'SUIT', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;

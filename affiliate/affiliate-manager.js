@@ -1,5 +1,5 @@
 /**
- * DASONI TRIP — Central Affiliate Banner Manager (V8.0 소프트 틴트 & 설명문 폰트 최적화 엔진)
+ * DASONI TRIP — Central Affiliate Banner Manager (V9.0 군더더기 문구 제거 & 클린 사이드바)
  */
 async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
   const slot = document.getElementById(slotId);
@@ -55,7 +55,7 @@ async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
             ${banner.title}
           </h4>
 
-          <!-- [요청사항 완벽 반영] 설명문 폰트 크기 확대: text-[13px] sm:text-sm -->
+          <!-- 설명문 폰트 최적화 -->
           <p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed mb-4 font-normal">
             ${banner.description}
           </p>
@@ -76,12 +76,10 @@ async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
       `;
     }).join('');
 
+    // [중복 안내 문구 완전 제거] 순수 카드만 스택으로 렌더링
     slot.innerHTML = `
       <div class="space-y-4">
         ${cardsHtml}
-        <p class="text-[11px] text-slate-400 text-center leading-normal pt-1">
-          ※ 제휴 링크 예약 시 소정의 수수료가 지원되며, 결제 금액은 동일합니다.
-        </p>
       </div>
     `;
 

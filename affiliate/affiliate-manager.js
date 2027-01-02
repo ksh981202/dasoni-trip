@@ -1,12 +1,12 @@
 /**
- * DASONI TRIP — Central Affiliate Banner Manager (V5.0 실전형 화이트 라인 카드 엔진)
+ * DASONI TRIP — Central Affiliate Banner Manager (V8.0 소프트 틴트 & 설명문 폰트 최적화 엔진)
  */
 async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
   const slot = document.getElementById(slotId);
   if (!slot) return;
 
   try {
-    const res = await fetch('/affiliate/banners.json');
+    const res = await fetch('/affiliate/banners.json?v=' + Date.now());
     if (!res.ok) throw new Error('banners.json 로드 실패');
     const banners = await res.json();
 
@@ -17,49 +17,58 @@ async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
     }
 
     const cardsHtml = activeBanners.map(banner => {
-      const isBlue = banner.theme === 'blue';
+      const isBlue = banner.theme === 'blue' || banner.id === 'agoda';
 
-      const borderLine = isBlue ? 'border-l-blue-600' : 'border-l-emerald-600';
-      const badgeBg = isBlue ? 'bg-blue-50 text-blue-600 border-blue-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100';
-      const titleHover = isBlue ? 'group-hover:text-blue-600' : 'group-hover:text-emerald-700';
-      const btnBg = isBlue ? 'bg-blue-600 hover:bg-blue-700' : 'bg-emerald-600 hover:bg-emerald-700';
+      // 포근하고 부드러운 소프트 파스텔 틴트 배경
+      const cardBg = isBlue
+        ? 'bg-gradient-to-br from-blue-50/60 via-white to-slate-50/50 border-blue-100/90 !border-l-blue-600 shadow-[0_2px_8px_rgba(37,99,235,0.04)]'
+        : 'bg-gradient-to-br from-emerald-50/60 via-white to-slate-50/50 border-emerald-100/90 !border-l-emerald-600 shadow-[0_2px_8px_rgba(5,150,105,0.04)]';
+
+      const badgeClass = isBlue
+        ? 'bg-blue-100/70 text-blue-700 border-blue-200/60'
+        : 'bg-emerald-100/70 text-emerald-800 border-emerald-200/60';
+
+      const titleHoverClass = isBlue ? 'group-hover:text-blue-600' : 'group-hover:text-emerald-700';
+      const btnStyle = isBlue ? 'background-color: #2563eb;' : 'background-color: #059669;';
+      const btnHoverClass = isBlue ? 'hover:bg-blue-700' : 'hover:bg-emerald-700';
 
       const chipsHtml = (banner.chips || []).map(chip => `
-        <span class="px-2 py-1 rounded-md bg-slate-100/80 text-slate-600 text-[11px] font-medium">
+        <span class="px-2.5 py-1 rounded-md bg-white text-slate-600 text-[11px] font-medium border border-slate-200/70 shadow-2xs">
           ${chip}
         </span>
       `).join('');
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200/90 border-l-4 ${borderLine} p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+        <div class="rounded-2xl border border-l-4 ${cardBg} p-5 hover:shadow-md transition-all duration-300 group">
           <!-- 상단 배지 & 브랜드 영문명 -->
           <div class="flex items-center justify-between mb-3">
-            <span class="px-2 py-0.5 rounded ${badgeBg} text-[11px] font-bold border">
+            <span class="px-2.5 py-0.5 rounded-full ${badgeClass} text-[11px] font-bold border shadow-2xs">
               ${banner.badge || '제휴 파트너'}
             </span>
             <span class="text-[11px] font-black tracking-wider text-slate-400">
-              ${banner.sub_badge || ''}
+              ${banner.sub_badge || (isBlue ? 'AGODA' : 'KLOOK')}
             </span>
           </div>
 
           <!-- 타이틀 -->
-          <h4 class="text-[15px] sm:text-base font-black text-slate-900 leading-snug mb-1.5 ${titleHover} transition-colors">
+          <h4 class="text-[15px] sm:text-base font-black text-slate-900 leading-snug mb-1.5 ${titleHoverClass} transition-colors">
             ${banner.title}
           </h4>
 
-          <!-- 설명문 -->
-          <p class="text-xs text-slate-500 leading-relaxed mb-3.5 font-normal">
+          <!-- [요청사항 완벽 반영] 설명문 폰트 크기 확대: text-[13px] sm:text-sm -->
+          <p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed mb-4 font-normal">
             ${banner.description}
           </p>
 
-          <!-- 안심 칩 태그 -->
+          <!-- 포근한 화이트 안심 칩 태그 -->
           <div class="flex flex-wrap gap-1.5 mb-4">
             ${chipsHtml}
           </div>
 
           <!-- 풀 너비 액션 버튼 -->
           <a href="${banner.url}" target="${banner.target || '_blank'}" rel="${banner.rel || 'sponsored nofollow'}"
-             class="w-full py-2.5 px-4 rounded-xl ${btnBg} text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 group-hover:scale-[1.01]">
+             style="${btnStyle}"
+             class="w-full py-2.5 px-4 rounded-xl ${btnHoverClass} text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 group-hover:scale-[1.01]">
             <span>${banner.btn_text || '바로가기'}</span>
             <span class="text-sm">→</span>
           </a>
@@ -67,7 +76,6 @@ async function renderAffiliateBanners(slotId = 'affiliate-banner-slot') {
       `;
     }).join('');
 
-    // 하단 은은한 면책 문구 자동 동봉
     slot.innerHTML = `
       <div class="space-y-4">
         ${cardsHtml}
